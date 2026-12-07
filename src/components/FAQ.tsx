@@ -1,135 +1,145 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { HiChevronDown } from "react-icons/hi";
 
-const faqs = [
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+const faqItems: FAQItem[] = [
   {
-    q: "Does the give-back cost me anything?",
-    a: "No. The give-back comes out of our margin on your account — not out of your rate. You pay a competitive, transparent interchange-plus rate. Each month, we route a portion of what we earn to the cause you chose. It's a line item on our side of the ledger, not yours.",
+    question: "How does the charitable giving program work?",
+    answer:
+      "Every transaction processed through Generosity Pays automatically supports charitable causes. A portion of each transaction is directed to vetted charitable organizations — at no additional cost to your business. You process payments as usual, and the giving happens behind the scenes.",
   },
   {
-    q: "Which causes can I support?",
-    a: "By default we route to three causes close to this family: the American Cancer Society (where we've worked Relay For Life for years), Youth Empowerment programs, and the Special Olympics. If you already support a specific 501(c)(3), we'll route your share there instead.",
+    question: "Do I need to switch processors?",
+    answer:
+      "Not necessarily. We work with your existing setup when possible, or we can provide a seamless transition to our optimized processing platform. Either way, there's zero downtime for your business.",
   },
   {
-    q: "How is your pricing actually structured?",
-    a: "Interchange-plus. That means you see the real card-network cost on your statement, plus our transparent markup — no bundled tiers, no obscured surcharges, no mystery fees. You can reconcile every dollar against what the networks published that month.",
+    question: "Is the analysis really free?",
+    answer:
+      "Absolutely. Our analysis is 100% free with no obligation. We'll review your current processing statement so you can gain full clarity on your setup. If we identify savings opportunities, we'll share those too — all at no cost.",
   },
   {
-    q: "Will I have to replace my current hardware?",
-    a: "Most of the time, no. Modern terminals are reprogrammable, and we handle the reprogramming. If your hardware is end-of-life or the wrong tool for how you actually run, we'll tell you why and show you the math on replacement or financing.",
+    question: "How long does the process take?",
+    answer:
+      "The initial analysis takes 24-48 hours. If you decide to switch, the transition typically takes 3-5 business days. You can continue processing payments normally throughout the entire process.",
   },
   {
-    q: "How long does switching take?",
-    a: "Typical account: 3–5 business days from signed paperwork to live processing. We handle the setup, the terminal config, and we stay on the phone through your first morning of real transactions. No gap, no downtime.",
-  },
-  {
-    q: "Who actually picks up the phone?",
-    a: "Someone on this team — someone who already knows your account, your hardware, and your name. No overseas call centers, no interactive voice menus, no AI gatekeepers. The number we give you is the number that rings a person's cell.",
-  },
-  {
-    q: "What businesses do you work with?",
-    a: "Small and mid-sized businesses across retail, restaurants, salons, services, and e-commerce. In-person counters, online checkouts, and mobile — we cover all three on one account.",
-  },
-  {
-    q: "You also build websites?",
-    a: "Yes — professional websites with payments and online ordering integrated cleanly. One team designs it, builds it, hosts it, and takes care of it. If you're already getting your card processing from us, website design is often the simplest second step.",
+    question: "What makes Generosity Pays different from other processors?",
+    answer:
+      "We combine premium payment processing with a built-in charitable giving program. Every transaction supports real causes at no additional cost to you. Plus, you get transparent pricing, dedicated support, and ongoing statement reviews — the kind of service most processors don't offer.",
   },
 ];
 
+function AccordionItem({
+  item,
+  isOpen,
+  onToggle,
+  index,
+}: {
+  item: FAQItem;
+  isOpen: boolean;
+  onToggle: () => void;
+  index: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.4, delay: index * 0.1, ease: "easeOut" }}
+      className={`rounded-xl bg-white shadow-sm transition-shadow duration-300 ${
+        !isOpen ? "hover:shadow-md" : "shadow-md"
+      }`}
+    >
+      <button
+        onClick={onToggle}
+        className="flex w-full items-center justify-between px-6 py-5 text-left"
+      >
+        <span className="pr-4 text-lg font-semibold text-gray-900">
+          {item.question}
+        </span>
+        <motion.span
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+          className="flex-shrink-0"
+        >
+          <HiChevronDown className="h-5 w-5 text-primary" />
+        </motion.span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            key="content"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <div className="px-6 pb-5">
+              <p className="leading-relaxed text-gray-600">{item.answer}</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
 export default function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const [openItems, setOpenItems] = useState<Set<number>>(new Set());
+
+  const toggleItem = (index: number) => {
+    setOpenItems((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) {
+        next.delete(index);
+      } else {
+        next.add(index);
+      }
+      return next;
+    });
+  };
 
   return (
-    <section id="faq" className="bg-cream py-24 md:py-32 border-t border-ink/10">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-        {/* Head */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-16 md:pb-20 border-b border-ink/10">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="h-px w-12 bg-gold" />
-              <span className="eyebrow">The common questions</span>
-            </div>
-            <h2 className="font-display text-ink text-[clamp(2rem,5vw,4.25rem)] leading-[1.02] tracking-tight font-normal">
-              Honest answers,{" "}
-              <span className="font-display-italic text-gold">no fine print.</span>
-            </h2>
-          </div>
-          <div className="lg:col-span-5 lg:pb-3">
-            <p className="text-lg text-ink/70 leading-relaxed max-w-md">
-              The questions merchants ask us most — answered the same way we
-              answer them at your counter.
-            </p>
-          </div>
-        </div>
+    <section id="faq" ref={sectionRef} className="bg-warm py-24">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        {/* Section heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="mb-16 text-center"
+        >
+          <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            Frequently Asked Questions
+          </h2>
+          <p className="mx-auto max-w-2xl text-lg text-gray-500">
+            Everything you need to know about Generosity Pays
+          </p>
+        </motion.div>
 
-        {/* Accordion */}
-        <div className="max-w-4xl mx-auto pt-4">
-          {faqs.map((faq, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={faq.q} className="border-b border-ink/10">
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="group flex w-full items-start justify-between gap-6 py-7 text-left"
-                  aria-expanded={isOpen}
-                >
-                  <div className="grid grid-cols-[auto_1fr] gap-6 items-baseline">
-                    <span className="ledger-num tabular text-ink/40 text-sm">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="font-display text-ink text-xl md:text-2xl leading-tight tracking-tight group-hover:text-gold-dark transition-colors">
-                      {faq.q}
-                    </h3>
-                  </div>
-
-                  <span
-                    aria-hidden
-                    className={`mt-2 shrink-0 h-7 w-7 rounded-full border border-ink/20 flex items-center justify-center transition-all duration-500 ${
-                      isOpen
-                        ? "bg-ink text-cream border-ink rotate-45"
-                        : "text-ink/50 group-hover:border-gold group-hover:text-gold"
-                    }`}
-                  >
-                    <svg
-                      width="10"
-                      height="10"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <line x1="12" y1="5" x2="12" y2="19" />
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                    </svg>
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="grid grid-cols-[auto_1fr] gap-6 pb-7">
-                        <span className="w-6" aria-hidden />
-                        <p className="pr-12 text-ink/70 leading-relaxed text-[16px] md:text-[17px]">
-                          {faq.a}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+        {/* Accordion items */}
+        <div className="flex flex-col gap-4">
+          {faqItems.map((item, index) => (
+            <AccordionItem
+              key={index}
+              item={item}
+              index={index}
+              isOpen={openItems.has(index)}
+              onToggle={() => toggleItem(index)}
+            />
+          ))}
         </div>
       </div>
     </section>

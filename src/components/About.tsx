@@ -1,134 +1,241 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { HiHeart, HiSparkles, HiHandRaised } from "react-icons/hi2";
+import { IconType } from "react-icons";
 
-const values = [
+interface Cause {
+  name: string;
+  description: string;
+}
+
+const causes: Cause[] = [
   {
-    num: "01",
-    title: "Transparent",
-    body: "Interchange-plus pricing you can audit, line by line. Every fee labeled in plain English. If we can't explain it, we don't charge it.",
+    name: "Youth Empowerment",
+    description:
+      "Programs that mentor, educate, and open doors for the next generation.",
   },
   {
-    num: "02",
-    title: "Personal",
-    body: "The person who signs you up is the person who answers when you call. No overseas call centers. No AI gatekeepers. A phone, a name, a direct line.",
+    name: "American Cancer Society",
+    description:
+      "Funding research, patient support, and prevention in the fight against cancer.",
   },
   {
-    num: "03",
-    title: "Purposeful",
-    body: "A give-back model written into every account. You pick the cause. We send the check.",
+    name: "Special Olympics",
+    description:
+      "Celebrating the strength, courage, and joy of athletes with intellectual disabilities.",
+  },
+  {
+    name: "Your Cause",
+    description:
+      "Already supporting a nonprofit close to your heart? We'll direct your give-back there instead.",
+  },
+];
+
+interface Value {
+  title: string;
+  description: string;
+  icon: IconType;
+}
+
+const values: Value[] = [
+  {
+    title: "Family Values",
+    description:
+      "We treat every client the way we'd want our own family's business treated — honestly, patiently, and for the long haul.",
+    icon: HiHandRaised,
+  },
+  {
+    title: "White-Glove Service",
+    description:
+      "No call centers, no chatbots as a first line. Real people who learn your business and pick up when you call.",
+    icon: HiSparkles,
+  },
+  {
+    title: "Purpose Built In",
+    description:
+      "Generosity isn't a marketing line — it's why we exist. Every swipe supports a cause that matters.",
+    icon: HiHeart,
   },
 ];
 
 export default function About() {
   return (
-    <section id="story" className="bg-cream py-24 md:py-32 border-t border-ink/10">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-        {/* Head */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-16 md:pb-20 border-b border-ink/10">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="h-px w-12 bg-gold" />
-              <span className="eyebrow">Our story</span>
+    <section id="about" className="relative overflow-hidden bg-gray-50 py-24">
+      {/* Soft warm accent */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          background:
+            "radial-gradient(ellipse at 20% 10%, rgba(196, 162, 101, 0.08), transparent 50%), radial-gradient(ellipse at 80% 90%, rgba(212, 184, 122, 0.08), transparent 50%)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="mb-16 text-center"
+        >
+          <p className="mb-4 text-sm font-medium tracking-[0.2em] uppercase text-primary">
+            About Generosity Pays
+          </p>
+          <h2 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+            A family business on a mission to give back
+          </h2>
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-gray-600">
+            Generosity Pays is a family-owned and operated merchant services
+            company. We help businesses accept payments, build beautiful
+            websites, and streamline online ordering — while directing a
+            portion of every transaction to nonprofits that change lives.
+          </p>
+        </motion.div>
+
+        {/* Story + image */}
+        <div className="mb-20 grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="relative h-80 w-full overflow-hidden rounded-2xl shadow-xl sm:h-96 lg:h-[28rem]"
+          >
+            <Image
+              src="/images/features-business.jpg"
+              alt="Local businesses thriving on a vibrant main street"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-dark/40 via-transparent to-transparent" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
+            <h3 className="mb-6 text-2xl font-bold text-gray-900 sm:text-3xl">
+              Built on relationships, not transactions
+            </h3>
+            <div className="space-y-4 text-lg leading-relaxed text-gray-600">
+              <p>
+                We started Generosity Pays because we believe the merchant
+                services industry had lost its way — hidden fees, anonymous
+                support, and zero connection to the businesses and communities
+                it serves.
+              </p>
+              <p>
+                As a family-run company, we do it differently. We sit down with
+                you, learn your business, and build a solution that fits — from
+                payment processing to your website to how customers order
+                online.
+              </p>
+              <p className="font-medium text-gray-800">
+                And then we go one step further: a portion of every transaction
+                goes to a cause that matters to you.
+              </p>
             </div>
-            <h2 className="font-display text-ink text-[clamp(2rem,5vw,4.25rem)] leading-[1.02] tracking-tight font-normal">
-              Family-run on purpose,{" "}
-              <span className="font-display-italic text-gold">
-                not by accident.
-              </span>
-            </h2>
-          </div>
-          <div className="lg:col-span-5 lg:pb-3">
-            <p className="text-lg text-ink/70 leading-relaxed max-w-md">
-              We started Generosity Pays because the industry we came from had
-              lost the plot: hidden fees, anonymous support queues, zero
-              connection to the people whose businesses it took money from.
+          </motion.div>
+        </div>
+
+        {/* Values */}
+        <div className="mb-20 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {values.map((value, index) => {
+            const Icon = value.icon;
+            return (
+              <motion.div
+                key={value.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.1,
+                  ease: "easeOut",
+                }}
+                className="rounded-2xl bg-white p-8 shadow-md transition-shadow duration-300 hover:shadow-xl"
+              >
+                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <Icon className="h-7 w-7" />
+                </div>
+                <h4 className="mb-3 text-xl font-semibold text-gray-900">
+                  {value.title}
+                </h4>
+                <p className="leading-relaxed text-gray-500">
+                  {value.description}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Causes */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="rounded-3xl bg-dark p-10 shadow-2xl sm:p-14"
+        >
+          <div className="mb-10 text-center">
+            <p className="mb-3 text-sm font-medium tracking-[0.2em] uppercase text-primary">
+              Causes We Support
+            </p>
+            <h3 className="mb-4 text-2xl font-bold text-white sm:text-3xl">
+              Every transaction, a little good
+            </h3>
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-300">
+              By default, we direct give-back to three causes close to our
+              family. Already supporting a nonprofit you love? We&apos;ll send
+              your contribution there instead.
             </p>
           </div>
-        </div>
 
-        {/* Narrative + photo */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pt-16 md:pt-20">
-          {/* Narrative */}
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-6 text-lg md:text-xl text-ink/80 leading-relaxed"
-            >
-              <p>
-                We sit down with you — in person when we can, on a call when we
-                can&apos;t — and we actually learn your business. What you
-                sell, how your counter runs, who&apos;s on the schedule
-                Saturday night, where the money leaks.
-              </p>
-              <p className="text-ink">
-                Then we build a solution that fits: the right hardware, the
-                right rate, the right cause on the receipt. And when something
-                breaks — on a Tuesday, on a holiday, during a rush — the
-                person who set you up picks up the phone.
-              </p>
-              <p>
-                That&apos;s the whole model. A family business, running the
-                way a family business is supposed to run, in an industry that
-                mostly forgot how.
-              </p>
-            </motion.div>
-
-            {/* Values — tabular */}
-            <div className="mt-16 border-t border-ink/10">
-              {values.map((v) => (
-                <div
-                  key={v.num}
-                  className="grid grid-cols-[auto_1fr] gap-6 md:gap-8 py-6 border-b border-ink/10"
-                >
-                  <span className="ledger-num tabular text-ink/40 text-sm pt-2">
-                    {v.num}
-                  </span>
-                  <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8">
-                    <h3 className="font-display text-ink text-xl tracking-tight">
-                      {v.title}
-                    </h3>
-                    <p className="text-ink/70 leading-relaxed text-[15px]">
-                      {v.body}
-                    </p>
-                  </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {causes.map((cause, index) => (
+              <motion.div
+                key={cause.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.1,
+                  ease: "easeOut",
+                }}
+                className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-primary/40 hover:bg-white/10"
+              >
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 text-primary">
+                  <HiHeart className="h-5 w-5" />
                 </div>
-              ))}
-            </div>
+                <h4 className="mb-2 text-lg font-semibold text-white">
+                  {cause.name}
+                </h4>
+                <p className="text-sm leading-relaxed text-gray-400">
+                  {cause.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
 
-          {/* Photo */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-cream-dark"
-            >
-              <Image
-                src="/brand/team-couple.jpg"
-                alt="Members of the Generosity Pays family team at a Relay For Life community event"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
+          <div className="mt-10 text-center">
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+              <Link
+                href="#contact"
+                className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-lg font-semibold text-dark shadow-lg shadow-primary/30 transition-colors duration-300 hover:bg-primary-dark"
+              >
+                Pick Your Cause, Start Giving
+              </Link>
             </motion.div>
-
-            <div className="mt-5 flex items-baseline justify-between gap-4 text-sm text-ink/55">
-              <span className="font-display-italic">
-                At the booth, between swipes.
-              </span>
-              <span className="eyebrow tabular text-ink/40">
-                Family-owned · California
-              </span>
-            </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

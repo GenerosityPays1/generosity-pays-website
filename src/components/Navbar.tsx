@@ -1,222 +1,236 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { HiMenu, HiX } from "react-icons/hi";
 
-const links = [
-  { label: "Services", href: "/#services" },
-  { label: "Give Back", href: "/#give-back" },
-  { label: "Our Story", href: "/#story" },
-  { label: "Fee Analysis", href: "/merchant-fee-analysis" },
+const navLinks = [
+  { label: "Home", href: "#hero" },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Solutions", href: "#features" },
+  { label: "Free Analysis", href: "/merchant-fee-analysis" },
   { label: "Relay For Life", href: "/relay-for-life" },
-  { label: "Contact", href: "/#contact" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [mobileOpen]);
+
+  const closeMobile = () => setMobileOpen(false);
+
+  const isInternal = (href: string) => href.startsWith("#");
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+      <motion.nav
+        initial={{ y: -80 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className={`fixed top-0 left-0 right-0 z-50 h-[70px] transition-all duration-300 ${
           scrolled
-            ? "bg-cream/90 backdrop-blur-md border-b border-ink/8"
-            : "bg-transparent"
+            ? "bg-white/95 shadow-md backdrop-blur-md"
+            : "bg-black/30 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          <div className="flex h-20 items-center justify-between gap-6">
-            {/* Wordmark */}
-            <Link
-              href="/"
-              className="flex items-center gap-3 group"
-              aria-label="Generosity Pays — home"
-            >
-              <div className="relative h-10 w-10 overflow-hidden rounded-full border border-ink/10 bg-cream">
-                <Image
-                  src="/brand/logo-mark.jpg"
-                  alt=""
-                  fill
-                  sizes="40px"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-              <span className="font-display text-[22px] leading-none tracking-tight text-ink">
-                Generosity Pays
-              </span>
-            </Link>
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2" onClick={closeMobile}>
+            <Image
+              src="/GenPayLogo.png"
+              alt="Generosity Pays"
+              width={56}
+              height={56}
+              priority
+              className="h-14 w-14 object-contain transition-all duration-300"
+              style={scrolled ? undefined : { filter: "brightness(0) invert(1)" }}
+            />
+            <span className="text-xl font-semibold tracking-tight font-serif">
+              <span className={scrolled ? "text-dark" : "text-white"}>Generosity</span>
+              <span className={`italic ${scrolled ? "text-dark" : "text-white"}`}> Pays</span>
+            </span>
+          </Link>
 
-            {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-10">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
+          {/* Desktop Navigation */}
+          <div className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) =>
+              isInternal(link.href) ? (
+                <a
+                  key={link.label}
                   href={link.href}
-                  className="relative text-[14px] text-ink/75 hover:text-ink transition-colors group"
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-primary ${
+                    scrolled ? "text-gray-700 hover:bg-primary/5" : "text-white hover:bg-white/15"
+                  }`}
                 >
                   {link.label}
-                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
+                </a>
+              ) : (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-primary ${
+                    scrolled ? "text-gray-700 hover:bg-primary/5" : "text-white hover:bg-white/15"
+                  }`}
+                >
+                  {link.label}
                 </Link>
-              ))}
-            </nav>
+              )
+            )}
+          </div>
 
-            {/* CTA + mobile toggle */}
-            <div className="flex items-center gap-3">
-              <Link
-                href="/merchant-fee-analysis"
-                className="hidden md:inline-flex items-center gap-2 rounded-full bg-ink text-cream pl-5 pr-4 py-2.5 text-[13px] font-medium hover:bg-gold hover:text-ink transition-colors duration-300"
-              >
-                Read my statement
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden
-                >
-                  <path d="M7 17 17 7" />
-                  <path d="M8 7h9v9" />
-                </svg>
-              </Link>
+          {/* Desktop CTA + Mobile Hamburger */}
+          <div className="flex items-center gap-4">
+            <Link
+              href="/merchant-fee-analysis"
+              className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:shadow-md lg:inline-flex items-center"
+            >
+              Get Your Free Analysis
+            </Link>
 
-              <button
-                type="button"
-                onClick={() => setOpen((v) => !v)}
-                className="lg:hidden h-11 w-11 flex items-center justify-center rounded-full border border-ink/15 bg-cream/80 backdrop-blur-sm text-ink hover:border-ink/30 transition-colors"
-                aria-label={open ? "Close menu" : "Open menu"}
-                aria-expanded={open}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  aria-hidden
-                >
-                  {open ? (
-                    <>
-                      <path d="M6 6l12 12" />
-                      <path d="M18 6L6 18" />
-                    </>
-                  ) : (
-                    <>
-                      <path d="M4 7h16" />
-                      <path d="M4 17h16" />
-                    </>
-                  )}
-                </svg>
-              </button>
-            </div>
+            {/* Hamburger Button */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className={`inline-flex items-center justify-center rounded-lg p-2 transition-colors lg:hidden ${
+                scrolled ? "text-gray-700 hover:bg-gray-100" : "text-white hover:bg-white/10"
+              }`}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            >
+              {mobileOpen ? (
+                <HiX className="h-6 w-6" />
+              ) : (
+                <HiMenu className="h-6 w-6" />
+              )}
+            </button>
           </div>
         </div>
-      </header>
+      </motion.nav>
 
-      {/* Mobile drawer */}
+      {/* Mobile Menu Overlay + Drawer */}
       <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="lg:hidden fixed inset-0 z-30 bg-cream"
-          >
-            <div className="h-full flex flex-col pt-24 px-6">
-              <nav className="flex flex-col gap-1 border-t border-ink/10">
-                {links.map((link, i) => (
-                  <motion.div
-                    key={link.href}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.05 + i * 0.04, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="border-b border-ink/10"
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between py-5 font-display text-2xl text-ink"
+        {mobileOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden"
+              onClick={closeMobile}
+            />
+
+            {/* Drawer */}
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="fixed top-0 right-0 z-50 flex h-full w-[280px] flex-col bg-white shadow-2xl lg:hidden"
+            >
+              {/* Drawer Header */}
+              <div className="flex h-[70px] items-center justify-between border-b border-gray-100 px-5">
+                <span className="flex items-center gap-2">
+                  <Image
+                    src="/GenPayLogo.png"
+                    alt="Generosity Pays"
+                    width={44}
+                    height={44}
+                    className="h-11 w-11 object-contain"
+                  />
+                  <span className="text-lg font-semibold tracking-tight font-serif text-dark">
+                    Generosity <span className="italic">Pays</span>
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={closeMobile}
+                  className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100"
+                  aria-label="Close menu"
+                >
+                  <HiX className="h-5 w-5" />
+                </button>
+              </div>
+
+              {/* Drawer Links */}
+              <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-4">
+                {navLinks.map((link, i) => {
+                  const linkContent = (
+                    <motion.div
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.05 * i, duration: 0.25 }}
                     >
-                      {link.label}
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-ink/40"
-                        aria-hidden
-                      >
-                        <path d="M7 17 17 7" />
-                        <path d="M8 7h9v9" />
-                      </svg>
-                    </Link>
-                  </motion.div>
-                ))}
+                      {isInternal(link.href) ? (
+                        <a
+                          href={link.href}
+                          onClick={closeMobile}
+                          className="block rounded-lg px-4 py-3 text-base font-medium text-gray-700 transition-colors hover:bg-primary/5 hover:text-primary"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          onClick={closeMobile}
+                          className="block rounded-lg px-4 py-3 text-base font-medium text-gray-700 transition-colors hover:bg-primary/5 hover:text-primary"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
+                    </motion.div>
+                  );
+                  return <div key={link.label}>{linkContent}</div>;
+                })}
               </nav>
 
-              <div className="mt-auto pb-10 space-y-6">
-                <Link
-                  href="/merchant-fee-analysis"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-full bg-ink text-cream px-6 py-4 text-sm font-medium"
+              {/* Drawer CTA */}
+              <div className="border-t border-gray-100 p-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3, duration: 0.25 }}
                 >
-                  Read my statement
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
+                  <Link
+                    href="/merchant-fee-analysis"
+                    onClick={closeMobile}
+                    className="block w-full rounded-full bg-primary py-3 text-center text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:shadow-md"
                   >
-                    <path d="M7 17 17 7" />
-                    <path d="M8 7h9v9" />
-                  </svg>
-                </Link>
-                <div className="flex items-center justify-between text-sm text-ink/60">
-                  <a href="tel:+16613883658" className="hover:text-ink">
-                    (661) 388-3658
-                  </a>
-                  <a href="mailto:hello@generositypays.net" className="hover:text-ink">
-                    hello@generositypays.net
-                  </a>
-                </div>
+                    Get Your Free Analysis
+                  </Link>
+                </motion.div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
+
+      {/* Spacer to prevent content from hiding behind fixed navbar */}
+      <div className="h-[70px]" />
     </>
   );
 }

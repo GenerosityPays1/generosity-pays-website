@@ -1,193 +1,58 @@
 @import "tailwindcss";
 
-/* ──────────────────────────────────────────────────────────────
-   Generosity Pays — Ledger design system
-   Cream base, near-black ink, warm gold accent used only as
-   a hairline or type weight, never as a fill. Fraunces serif
-   sets the typographic moments; Inter handles body & UI.
-   ────────────────────────────────────────────────────────────── */
-
 @theme inline {
-  /* Brand palette */
-  --color-cream: #F5F1E8;
-  --color-cream-soft: #FAF7F0;
-  --color-cream-dark: #EBE5D5;
-  --color-ink: #0A0A0A;
-  --color-ink-soft: #1A1A1A;
-  --color-ink-mute: #4A4540;
-  --color-gold: #B8956A;
-  --color-gold-dark: #9A7A52;
-  --color-gold-light: #D4B890;
-
-  /* Compatibility aliases — admin dashboard & inner pages still
-     reference these token names. Remap to the new palette so
-     nothing breaks visually. */
-  --color-primary: var(--color-gold);
-  --color-primary-dark: var(--color-gold-dark);
-  --color-primary-light: var(--color-gold-light);
-  --color-secondary: var(--color-ink);
-  --color-secondary-dark: #000000;
-  --color-accent: var(--color-gold-light);
-  --color-warm: var(--color-cream);
-  --color-warm-dark: var(--color-cream-dark);
-  --color-muted: var(--color-ink-mute);
-  --color-dark: var(--color-ink);
-  --color-dark-light: var(--color-ink-soft);
-
-  /* Grayscale ramp (used by admin UI) remapped onto cream/ink */
-  --color-gray-50: var(--color-cream-soft);
-  --color-gray-100: var(--color-cream);
-  --color-gray-200: var(--color-cream-dark);
-  --color-gray-300: #D4CCC0;
-  --color-gray-400: #9C9083;
-  --color-gray-500: #6B6259;
-  --color-gray-600: var(--color-ink-mute);
-  --color-gray-700: var(--color-ink-soft);
-  --color-gray-800: var(--color-ink);
-  --color-gray-900: #000000;
-
-  /* Relay For Life purple — real brand context, preserved */
+  /* Brand colors — Generosity Pays logo */
+  --color-primary: #C4A265;
+  --color-primary-dark: #A8893F;
+  --color-primary-light: #D4B87A;
+  --color-secondary: #1A1714;
+  --color-secondary-dark: #0F0D0B;
+  --color-accent: #D4B87A;
+  --color-warm: #F5F0EB;
+  --color-warm-dark: #EDE5DB;
+  --color-muted: #9C9083;
+  --color-dark: #1A1714;
+  --color-dark-light: #2D2A26;
   --color-acs-purple: #7B2D8E;
   --color-acs-purple-dark: #5E1F6E;
   --color-acs-purple-light: #9B4DB0;
-
-  /* Typography */
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --color-gray-50: #FAF8F6;
+  --color-gray-100: #F5F0EB;
+  --color-gray-200: #E8E0D8;
+  --color-gray-300: #D4CCC2;
+  --color-gray-400: #9C9083;
+  --color-gray-500: #6B6259;
+  --color-gray-600: #4A4339;
+  --color-gray-700: #2D2A26;
+  --color-gray-800: #1A1714;
+  --color-gray-900: #0F0D0B;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
 }
-
-/* ──────────────── Base ──────────────── */
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: #FAF8F6;
+  color: #1A1714;
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background: var(--color-ink);
-  color: var(--color-cream);
-}
-
-/* Discreet scrollbar that doesn't clash with the cream base */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-cream);
+  background: #F5F0EB;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-cream-dark);
+  background: #D4CCC2;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ink-mute);
+  background: #9C9083;
 }
-
-/* ──────────────── Type utilities ──────────────── */
-
-.font-display {
-  font-family: var(--font-display);
-  font-variation-settings: "SOFT" 20, "WONK" 0, "opsz" 144;
-  letter-spacing: -0.02em;
-}
-
-.font-display-italic {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-variation-settings: "SOFT" 40, "WONK" 1, "opsz" 144;
-  letter-spacing: -0.01em;
-}
-
-/* Editorial eyebrow — the small tracked label above each section */
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-ink-mute);
-}
-
-/* Tabular numerals for ledger-style figures */
-.tabular {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
-}
-
-/* ──────────────── Ledger primitives ──────────────── */
-
-/* A thin, honest line — the one accent allowed */
-.hairline {
-  height: 1px;
-  background: color-mix(in oklab, var(--color-ink) 10%, transparent);
-}
-
-.hairline-gold {
-  height: 1px;
-  background: var(--color-gold);
-}
-
-/* Section numeric label (01, 02, 03 …) */
-.ledger-num {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ──────────────── Motion ──────────────── */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes draw-line {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-.rise {
-  opacity: 0;
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.rise-1 { animation-delay: 0.05s; }
-.rise-2 { animation-delay: 0.15s; }
-.rise-3 { animation-delay: 0.25s; }
-.rise-4 { animation-delay: 0.35s; }
-.rise-5 { animation-delay: 0.45s; }
-
-.fade-in { animation: fade 1s ease-out forwards; }
-
-.draw-line {
-  transform-origin: left center;
-  animation: draw-line 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* ──────────────── Legacy animation shims ──────────────── */
-/* MerchantFeeAnalysis / RelayForLife / admin still reference
-   these class names. Soften the glow to cream/gold so they
-   aren't jarring against the new palette. */
 
 @keyframes gradient-shift {
   0%, 100% { background-position: 0% 50%; }
@@ -200,48 +65,63 @@ body {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(184, 149, 106, 0.25); }
-  50% { box-shadow: 0 0 40px rgba(184, 149, 106, 0.45); }
-}
-
-@keyframes pulse-glow-purple {
-  0%, 100% { box-shadow: 0 0 20px rgba(123, 45, 142, 0.25); }
-  50% { box-shadow: 0 0 40px rgba(123, 45, 142, 0.45); }
+  0%, 100% { box-shadow: 0 0 20px rgba(196, 162, 101, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(196, 162, 101, 0.6); }
 }
 
 .animate-gradient {
   background-size: 200% 200%;
   animation: gradient-shift 8s ease infinite;
 }
-.animate-float { animation: float 6s ease-in-out infinite; }
-.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
-.animate-pulse-glow-purple { animation: pulse-glow-purple 3s ease-in-out infinite; }
 
-/* ──────────────── Reduced motion ──────────────── */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow-purple {
+  0%, 100% { box-shadow: 0 0 20px rgba(123, 45, 142, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(123, 45, 142, 0.6); }
+}
+
+.animate-pulse-glow-purple {
+  animation: pulse-glow-purple 3s ease-in-out infinite;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
-  .rise { opacity: 1; transform: none; }
-  .draw-line { transform: scaleX(1); }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* ──────────────── Focus ──────────────── */
-
-:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 3px;
-  border-radius: 2px;
+.animate-fade-slide-in-1 {
+  opacity: 0;
+  animation: fadeSlideIn 0.8s ease-out 0.1s forwards;
 }
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 3px;
+.animate-fade-slide-in-2 {
+  opacity: 0;
+  animation: fadeSlideIn 0.8s ease-out 0.3s forwards;
+}
+.animate-fade-slide-in-3 {
+  opacity: 0;
+  animation: fadeSlideIn 0.8s ease-out 0.5s forwards;
+}
+.animate-fade-slide-in-4 {
+  opacity: 0;
+  animation: fadeSlideIn 0.8s ease-out 0.7s forwards;
+}
+
+@media print {
+  header, footer, .print\:hidden { display: none !important; }
+  body { background: white !important; }
+  .print\:p-0 { padding: 0 !important; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 }

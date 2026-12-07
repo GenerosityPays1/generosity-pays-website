@@ -1,119 +1,160 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import Image from "next/image";
+import {
+  HiCreditCard,
+  HiDesktopComputer,
+  HiShoppingCart,
+  HiCog,
+  HiUserGroup,
+  HiHeart,
+} from "react-icons/hi";
+import { IconType } from "react-icons";
+import Link from "next/link";
 
-const services = [
+interface Feature {
+  title: string;
+  description: string;
+  icon: IconType;
+}
+
+const features: Feature[] = [
   {
-    num: "01",
-    name: "Card processing",
-    body: "Interchange-plus pricing for in-person, online, and keyed transactions. All four major networks, next-day funding standard.",
-    items: ["Interchange-plus", "Next-day funding", "No long-term contract"],
+    title: "Credit Card Processing",
+    description:
+      "Reliable, transparent payment processing with competitive rates and no hidden fees.",
+    icon: HiCreditCard,
   },
   {
-    num: "02",
-    name: "POS systems & terminals",
-    body: "Countertop, tablet, and mobile hardware we program and ship to you — matched to how your business actually runs the counter.",
-    items: ["Clover & Dejavoo", "Tablet POS", "Hardware financing"],
+    title: "Website Design",
+    description:
+      "Professional, modern websites built to showcase your business and convert visitors into customers.",
+    icon: HiDesktopComputer,
   },
   {
-    num: "03",
-    name: "Online & mobile checkout",
-    body: "Hosted payment pages, virtual terminal, mobile card readers, and recurring billing — one account, every checkout.",
-    items: ["Virtual terminal", "E-commerce gateways", "Mobile readers"],
+    title: "Online Ordering",
+    description:
+      "Seamless online ordering integration for restaurants and retail — meet your customers where they are.",
+    icon: HiShoppingCart,
   },
   {
-    num: "04",
-    name: "Merchant consultations",
-    body: "A real person reads your statement, walks you through the fees your current processor buried, and lays out exactly what to do about it.",
-    items: ["Line-by-line review", "Fee audit", "Switch plan"],
+    title: "Custom Solutions",
+    description:
+      "Tailored tech and services shaped around how your business actually runs, not a one-size-fits-all package.",
+    icon: HiCog,
   },
   {
-    num: "05",
-    name: "Website design",
-    body: "Clean, fast websites with payments and ordering wired in. Built by us, hosted by us, maintained by us — no handoff circus.",
-    items: ["Design & build", "Payments integrated", "Hosting & care"],
+    title: "Family-Owned & Operated",
+    description:
+      "Real people who answer the phone and know your name — not a faceless corporation or overseas call center.",
+    icon: HiUserGroup,
   },
   {
-    num: "06",
-    name: "The Give-Back Program",
-    body: "A portion of our monthly margin on your account is routed to the cause of your choice. Built into every account at no extra cost.",
-    items: ["American Cancer Society", "Youth Empowerment", "Your 501(c)(3)"],
+    title: "Give-Back Built In",
+    description:
+      "A portion of every transaction supports a nonprofit you care about — at no additional cost to your business.",
+    icon: HiHeart,
   },
 ];
 
-export default function Features() {
+function FeatureCard({ feature, index }: { feature: Feature; index: number }) {
+  const Icon = feature.icon;
+
   return (
-    <section id="services" className="bg-cream py-24 md:py-32 border-t border-ink/10">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-        {/* Head */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-16 md:pb-20 border-b border-ink/10">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="h-px w-12 bg-gold" />
-              <span className="eyebrow">What we do</span>
-            </div>
-            <h2 className="font-display text-ink text-[clamp(2rem,5vw,4.25rem)] leading-[1.02] tracking-tight font-normal">
-              Six services,{" "}
-              <span className="font-display-italic text-gold">one account manager.</span>
-            </h2>
-          </div>
-          <div className="lg:col-span-5 lg:pb-3">
-            <p className="text-lg text-ink/70 leading-relaxed max-w-md">
-              The person who writes your proposal is the same person who
-              programs your terminal, trains your team, and answers the phone
-              on a Tuesday night. No handoffs.
-            </p>
-          </div>
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+      whileHover={{ y: -6 }}
+      className="group flex flex-col items-center rounded-2xl bg-white p-8 text-center shadow-md transition-shadow duration-300 hover:shadow-xl"
+    >
+      {/* Icon */}
+      <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+        <Icon className="h-8 w-8" />
+      </div>
+
+      {/* Title */}
+      <h3 className="mb-3 text-xl font-semibold text-gray-900">
+        {feature.title}
+      </h3>
+
+      {/* Description */}
+      <p className="leading-relaxed text-gray-500">{feature.description}</p>
+    </motion.div>
+  );
+}
+
+export default function Features() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
+  return (
+    <section id="features" ref={sectionRef} className="bg-white py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="mb-16 text-center"
+        >
+          <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            What We Do & Why It Matters
+          </h2>
+          <p className="mx-auto max-w-2xl text-lg text-gray-500">
+            Full-service merchant solutions from a family-run team — with a
+            give-back model built into every transaction
+          </p>
+        </motion.div>
+
+        {/* Accent image band */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="relative mb-16 h-48 w-full overflow-hidden rounded-2xl sm:h-56 lg:h-64"
+        >
+          <Image
+            src="/images/features-business.jpg"
+            alt="Thriving local businesses on a vibrant main street"
+            fill
+            sizes="(max-width: 768px) 100vw, 1280px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-primary/20" />
+        </motion.div>
+
+        {/* Feature cards grid — 3 columns × 2 rows on desktop */}
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature, index) => (
+            <FeatureCard key={feature.title} feature={feature} index={index} />
+          ))}
         </div>
 
-        {/* Ledger rows */}
-        <ul>
-          {services.map((service, i) => (
-            <motion.li
-              key={service.num}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="group grid grid-cols-12 gap-6 md:gap-10 py-8 md:py-10 border-b border-ink/10 hover:bg-cream-soft/60 transition-colors duration-300"
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
+          className="mt-16 text-center"
+        >
+          <p className="mb-6 text-xl font-medium text-gray-700">
+            Ready to make an impact?
+          </p>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+            <Link
+              href="/merchant-fee-analysis"
+              className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-lg font-semibold text-dark shadow-lg shadow-primary/30 transition-colors duration-300 hover:bg-primary-dark"
             >
-              <div className="col-span-12 md:col-span-1">
-                <span className="ledger-num text-ink/40 tabular text-base">
-                  {service.num}
-                </span>
-              </div>
-
-              <div className="col-span-12 md:col-span-4">
-                <h3 className="font-display text-ink text-2xl md:text-[28px] leading-tight tracking-tight">
-                  {service.name}
-                </h3>
-              </div>
-
-              <div className="col-span-12 md:col-span-4">
-                <p className="text-ink/75 text-[16px] leading-relaxed">
-                  {service.body}
-                </p>
-              </div>
-
-              <div className="col-span-12 md:col-span-3">
-                <ul className="space-y-1.5">
-                  {service.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-baseline gap-2 text-[13px] text-ink/60"
-                    >
-                      <span
-                        aria-hidden
-                        className="h-px w-3 bg-gold shrink-0 translate-y-[-3px]"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.li>
-          ))}
-        </ul>
+              Get Your Free Analysis
+            </Link>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
