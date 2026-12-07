@@ -1,31 +1,57 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-instrument-serif",
+  variable: "--font-fraunces",
+  axes: ["opsz", "SOFT", "WONK"],
+  display: "swap",
 });
+
+const SITE_TITLE =
+  "Generosity Pays — Your payments, with a purpose attached.";
+const SITE_DESCRIPTION =
+  "A family-run merchant services company in California. Transparent, interchange-plus payment processing — and a portion of each month's margin goes to the cause you choose.";
 
 export const metadata: Metadata = {
-  title:
-    "Generosity Pays | Family-Owned Merchant Services That Give Back",
-  description:
-    "Family-owned merchant services: credit card processing, website design, and online ordering — with a portion of every transaction supporting the causes you care about.",
-  keywords:
-    "family-owned merchant services, credit card processing, website design, online ordering, custom payment solutions, charitable giving, merchant services with purpose, small business payment processing",
+  metadataBase: new URL("https://generositypays.net"),
+  title: {
+    default: SITE_TITLE,
+    template: "%s · Generosity Pays",
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "family-owned merchant services",
+    "interchange-plus pricing",
+    "credit card processing",
+    "give-back processing",
+    "charitable payment processing",
+    "California merchant services",
+    "small business payments",
+    "Relay For Life",
+  ],
   openGraph: {
-    title:
-      "Generosity Pays | Family-Owned Merchant Services That Give Back",
-    description:
-      "Family-owned merchant services: credit card processing, website design, and online ordering — with a portion of every transaction supporting the causes you care about.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: "website",
+    url: "https://generositypays.net",
+    siteName: "Generosity Pays",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -37,7 +63,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${inter.variable} ${instrumentSerif.variable} font-sans antialiased`}
+        className={`${inter.variable} ${fraunces.variable} font-sans antialiased bg-cream text-ink`}
       >
         {children}
       </body>
