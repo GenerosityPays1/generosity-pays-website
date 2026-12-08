@@ -1,296 +1,256 @@
 "use client";
 
-import { useState, FormEvent } from "react";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { HiMail, HiClock } from "react-icons/hi";
-import { IconType } from "react-icons";
+import { useState } from "react";
+import Link from "next/link";
+import Reveal from "./Reveal";
 
-interface ContactInfo {
-  icon: IconType;
-  label: string;
-  value: string;
-  href?: string;
-}
-
-const contactDetails: ContactInfo[] = [
-  {
-    icon: HiMail,
-    label: "Email",
-    value: "hello@generositypays.net",
-    href: "mailto:hello@generositypays.net",
-  },
-  {
-    icon: HiClock,
-    label: "Business Hours",
-    value: "Mon - Saturday: 9:00 AM - 6:00 PM PST",
-  },
-];
+type Status = "idle" | "loading" | "success" | "error";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
-    "idle"
-  );
-  const [errorMessage, setErrorMessage] = useState("");
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState<string>("");
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (status === "loading") return;
     setStatus("loading");
-    setErrorMessage("");
+    setError("");
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          page_source: window.location.pathname,
-        }),
+        body: JSON.stringify({ ...form, page_source: "home_contact" }),
       });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.message || "Something went wrong. Please try again.");
-      }
-
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "We couldn't send that just now.");
       setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
+      setForm({ name: "", email: "", message: "" });
     } catch (err) {
       setStatus("error");
-      setErrorMessage(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
-      );
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     }
   }
 
   return (
-    <section id="contact" className="bg-white py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="mb-16 text-center"
-        >
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Get In Touch
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-gray-500">
-            We&apos;d love to learn about your business and how we can help.
-          </p>
-        </motion.div>
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-ink text-cream py-28 md:py-40"
+    >
+      <div className="relative mx-auto max-w-[1360px] px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 md:pb-20">
+          <div className="lg:col-span-7">
+            <Reveal className="text-[12px] text-cream/50 tracking-wide mb-5">
+              Get in touch
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h2 className="display text-cream text-[clamp(2rem,6vw,5rem)]">
+                Let&apos;s look at your{" "}
+                <span className="text-sage-light">processing together.</span>
+              </h2>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-5 lg:pt-5">
+            <Reveal delay={0.2}>
+              <p className="text-lg text-cream/70 leading-relaxed max-w-md">
+                Write us a note, call directly, or send your last statement and we&apos;ll
+                write the first analysis. No sales script — just the person who&apos;d
+                actually run your account.
+              </p>
+            </Reveal>
+          </div>
+        </div>
 
-        {/* Two-column layout */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left - Contact info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="flex flex-col justify-center"
-          >
-            {/* Team photo */}
-            <div className="relative mb-8 h-48 w-full overflow-hidden rounded-2xl lg:h-56">
-              <Image
-                src="/images/contact-team.jpg"
-                alt="Our consultation team ready to help your business"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-white/30 to-transparent" />
-            </div>
-
-            <h3 className="mb-6 text-2xl font-semibold text-gray-900">
-              Let&apos;s Start A Conversation
-            </h3>
-            <p className="mb-8 leading-relaxed text-gray-500">
-              Curious how Generosity Pays can work for your business? Connect
-              with our team for a complimentary consultation. We&apos;ll review
-              your current processing setup and show you how every transaction
-              can support the causes you care about. No obligation, no pressure.
-            </p>
-
-            <div className="space-y-6">
-              {contactDetails.map((item) => {
-                const Icon = item.icon;
-                const content = (
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-400">
-                        {item.label}
-                      </p>
-                      <p className="text-base font-semibold text-gray-900">
-                        {item.value}
-                      </p>
-                    </div>
-                  </div>
-                );
-
-                return item.href ? (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="block rounded-xl transition-colors hover:bg-warm p-2 -m-2"
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <div key={item.label} className="p-2 -m-2">
-                    {content}
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Right - Contact form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-          >
-            <form
-              onSubmit={handleSubmit}
-              className="rounded-2xl border border-gray-100 bg-warm/50 p-8 shadow-sm"
-            >
-              {/* Name */}
-              <div className="mb-5">
-                <label
-                  htmlFor="contact-name"
-                  className="mb-2 block text-sm font-medium text-gray-700"
-                >
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  placeholder="Your full name"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-shadow"
-                />
-              </div>
-
-              {/* Email */}
-              <div className="mb-5">
-                <label
-                  htmlFor="contact-email"
-                  className="mb-2 block text-sm font-medium text-gray-700"
-                >
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  placeholder="you@company.com"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-shadow"
-                />
-              </div>
-
-              {/* Message */}
-              <div className="mb-6">
-                <label
-                  htmlFor="contact-message"
-                  className="mb-2 block text-sm font-medium text-gray-700"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  required
-                  rows={5}
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  placeholder="Tell us about your business and how we can help..."
-                  className="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-shadow"
-                />
-              </div>
-
-              {/* Submit button */}
-              <motion.button
-                type="submit"
-                disabled={status === "loading"}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full rounded-xl bg-primary px-6 py-3.5 text-base font-semibold text-dark shadow-md shadow-primary/20 transition-colors duration-300 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Left — direct contact */}
+          <div className="lg:col-span-5">
+            <Reveal variant="rule" className="bg-cream/15" />
+            <div className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-6 py-8">
+              <span className="text-[12px] text-cream/40 tracking-wide pt-2">Call</span>
+              <a
+                href="tel:+16613883658"
+                data-cursor="Call"
+                className="int-link text-2xl md:text-3xl font-semibold tracking-tight text-cream hover:text-sage-light transition-colors tabular-nums"
               >
-                {status === "loading" ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg
-                      className="h-5 w-5 animate-spin"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
+                (661) 388-3658
+              </a>
+              <span className="text-[12px] text-cream/40 tracking-wide pt-2">Email</span>
+              <a
+                href="mailto:hello@generositypays.net"
+                data-cursor="Email"
+                className="int-link text-xl md:text-2xl font-semibold tracking-tight text-cream hover:text-sage-light transition-colors break-all"
+              >
+                hello@generositypays.net
+              </a>
+              <span className="text-[12px] text-cream/40 tracking-wide pt-2">
+                Statement
+              </span>
+              <Link
+                href="/merchant-fee-analysis"
+                data-cursor="Read →"
+                className="int-link inline-flex items-center gap-3 text-cream border-b border-gold pb-1 self-start hover:text-gold-light transition-colors"
+              >
+                Upload it for a free analysis
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </Link>
+            </div>
+
+            <p className="mt-10 text-sm text-cream/55 leading-relaxed max-w-md">
+              Based in California. Serving small and mid-sized merchants nationwide.
+            </p>
+          </div>
+
+          {/* Right — form */}
+          <div className="lg:col-span-7">
+            <form onSubmit={handleSubmit} noValidate>
+              <div className="space-y-8">
+                <Field
+                  label="Your name"
+                  id="name"
+                  value={form.name}
+                  onChange={(v) => setForm({ ...form, name: v })}
+                  placeholder="Jane Merchant"
+                  autoComplete="name"
+                  maxLength={200}
+                  required
+                />
+                <Field
+                  label="Email"
+                  id="email"
+                  type="email"
+                  value={form.email}
+                  onChange={(v) => setForm({ ...form, email: v })}
+                  placeholder="you@yourbusiness.com"
+                  autoComplete="email"
+                  maxLength={254}
+                  required
+                />
+                <div>
+                  <label htmlFor="message" className="block text-[12px] text-cream/50 tracking-wide mb-3">
+                    Tell us about your business
+                  </label>
+                  <textarea
+                    id="message"
+                    required
+                    maxLength={5000}
+                    rows={5}
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="w-full bg-transparent border-b border-cream/20 py-3 text-lg text-cream placeholder-cream/30 outline-none focus:border-sage-light transition-colors resize-none"
+                    placeholder="A sentence or two about what you sell, how you take payments today, and what you'd like us to look at."
+                  />
+                </div>
+
+                <div className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    data-cursor={status === "loading" ? undefined : "Send →"}
+                    className="int-link inline-flex items-center justify-center gap-3 rounded-full bg-cream text-ink px-8 py-4 text-[14px] font-medium hover:bg-sage hover:text-cream transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
+                  >
+                    {status === "loading" ? "Sending…" : "Send message"}
+                    {status !== "loading" && (
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
                         stroke="currentColor"
-                        strokeWidth="4"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                      />
-                    </svg>
-                    Sending...
-                  </span>
-                ) : (
-                  "Send Message"
+                        strokeWidth="2.25"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden
+                      >
+                        <path d="M7 17 17 7" />
+                        <path d="M8 7h9v9" />
+                      </svg>
+                    )}
+                  </button>
+                  <p className="text-xs text-cream/55 leading-relaxed max-w-xs">
+                    We read every message. Expect a reply within one business day.
+                  </p>
+                </div>
+
+                {status === "success" && (
+                  <div role="status" aria-live="polite" className="mt-2 border-t border-sage-light/40 pt-6">
+                    <p className="text-xl font-semibold tracking-tight text-sage-light">
+                      Got it — thank you. We&apos;ll be in touch shortly.
+                    </p>
+                  </div>
                 )}
-              </motion.button>
-
-              {/* Success state */}
-              {status === "success" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-4 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm font-medium text-emerald-700"
-                >
-                  Thank you! Your message has been sent. We&apos;ll get back to
-                  you shortly.
-                </motion.div>
-              )}
-
-              {/* Error state */}
-              {status === "error" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-4 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-medium text-red-700"
-                >
-                  {errorMessage}
-                </motion.div>
-              )}
+                {status === "error" && (
+                  <div role="alert" className="mt-2 border-t border-red-400/30 pt-6">
+                    <p className="text-sm text-red-300">
+                      {error} Or reach us directly at{" "}
+                      <a href="tel:+16613883658" className="underline">
+                        (661) 388-3658
+                      </a>.
+                    </p>
+                  </div>
+                )}
+              </div>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+interface FieldProps {
+  label: string;
+  id: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+  autoComplete?: string;
+  maxLength?: number;
+  required?: boolean;
+  type?: string;
+}
+
+function Field({
+  label,
+  id,
+  value,
+  onChange,
+  placeholder,
+  autoComplete,
+  maxLength,
+  required,
+  type = "text",
+}: FieldProps) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-[12px] text-cream/50 tracking-wide mb-3">
+        {label}
+      </label>
+      <input
+        id={id}
+        name={id}
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        autoComplete={autoComplete}
+        maxLength={maxLength}
+        required={required}
+        className="w-full bg-transparent border-b border-cream/20 py-3 text-lg text-cream placeholder-cream/30 outline-none focus:border-sage-light transition-colors"
+      />
+    </div>
   );
 }

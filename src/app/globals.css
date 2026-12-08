@@ -1,94 +1,244 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────────
+   Generosity Pays — design system v2
+   One typeface (Inter) used with range. Cream base, ink text,
+   gold used only for links and small reveals. Sage green reserved
+   for give-back moments. No editorial serif. No numbered rows.
+   The design is quiet; the interaction is what sets it apart.
+   ────────────────────────────────────────────────────────────── */
+
 @theme inline {
-  /* Brand colors — Generosity Pays logo */
-  --color-primary: #C4A265;
-  --color-primary-dark: #A8893F;
-  --color-primary-light: #D4B87A;
-  --color-secondary: #1A1714;
-  --color-secondary-dark: #0F0D0B;
-  --color-accent: #D4B87A;
-  --color-warm: #F5F0EB;
-  --color-warm-dark: #EDE5DB;
-  --color-muted: #9C9083;
-  --color-dark: #1A1714;
-  --color-dark-light: #2D2A26;
+  /* Brand palette */
+  --color-cream: #F5F1E8;
+  --color-cream-soft: #FAF7F0;
+  --color-cream-dark: #EBE5D5;
+  --color-ink: #0A0A0A;
+  --color-ink-soft: #1A1A1A;
+  --color-ink-mute: #4A4540;
+  --color-gold: #B8956A;
+  --color-gold-dark: #9A7A52;
+  --color-gold-light: #D4B890;
+
+  /* Accent — the "pop" the user asked for */
+  --color-sage: #4A5D4F;
+  --color-sage-soft: #6E8775;
+  --color-sage-light: #A8B8AE;
+
+  /* Admin compatibility aliases — keep these values stable so the
+     admin dashboard and the two inner pages (/merchant-fee-analysis,
+     /relay-for-life) continue to work unchanged. */
+  --color-primary: var(--color-gold);
+  --color-primary-dark: var(--color-gold-dark);
+  --color-primary-light: var(--color-gold-light);
+  --color-secondary: var(--color-ink);
+  --color-secondary-dark: #000000;
+  --color-accent: var(--color-gold-light);
+  --color-warm: var(--color-cream);
+  --color-warm-dark: var(--color-cream-dark);
+  --color-muted: var(--color-ink-mute);
+  --color-dark: var(--color-ink);
+  --color-dark-light: var(--color-ink-soft);
+  --color-gray-50: var(--color-cream-soft);
+  --color-gray-100: var(--color-cream);
+  --color-gray-200: var(--color-cream-dark);
+  --color-gray-300: #D4CCC0;
+  --color-gray-400: #9C9083;
+  --color-gray-500: #6B6259;
+  --color-gray-600: var(--color-ink-mute);
+  --color-gray-700: var(--color-ink-soft);
+  --color-gray-800: var(--color-ink);
+  --color-gray-900: #000000;
+
+  /* Relay For Life (American Cancer Society purple) — real brand context */
   --color-acs-purple: #7B2D8E;
   --color-acs-purple-dark: #5E1F6E;
   --color-acs-purple-light: #9B4DB0;
-  --color-gray-50: #FAF8F6;
-  --color-gray-100: #F5F0EB;
-  --color-gray-200: #E8E0D8;
-  --color-gray-300: #D4CCC2;
-  --color-gray-400: #9C9083;
-  --color-gray-500: #6B6259;
-  --color-gray-600: #4A4339;
-  --color-gray-700: #2D2A26;
-  --color-gray-800: #1A1714;
-  --color-gray-900: #0F0D0B;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Typography — one family, used with weight range */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-inter), Georgia, serif;
+  --font-display: var(--font-inter), system-ui, sans-serif;
 }
+
+/* ──────────────── Base ──────────────── */
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: #FAF8F6;
-  color: #1A1714;
+  background: var(--color-cream);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-cream);
 }
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F0EB;
+  background: var(--color-cream);
 }
 ::-webkit-scrollbar-thumb {
-  background: #D4CCC2;
+  background: var(--color-cream-dark);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9C9083;
+  background: var(--color-ink-mute);
 }
+
+/* ──────────────── Type system ──────────────── */
+
+/* Display type — heavy weight Inter, tight tracking, no decoration */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.display-tight {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+/* Hide custom cursor on touch devices + reduced motion */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cursor-host { display: none !important; }
+}
+
+/* Interactive hover marker — an element that the custom cursor
+   should morph for. Also gives us a hover underline without
+   needing per-element utility classes. */
+.int-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.int-link:hover {
+  color: var(--color-gold-dark);
+}
+
+/* Smart underline that slides from left on hover */
+.underline-slide {
+  background-image: linear-gradient(
+    currentColor,
+    currentColor
+  );
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.underline-slide:hover {
+  background-size: 100% 1px;
+}
+
+/* Reveal — opacity + translateY — scroll-triggered via IntersectionObserver */
+.will-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.will-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hairline — horizontal rule we can animate when it draws itself */
+.rule {
+  position: relative;
+  height: 1px;
+  background: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  transform-origin: left center;
+}
+.rule-draw {
+  transform: scaleX(0);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--draw-delay, 0s);
+}
+.rule-draw.is-revealed {
+  transform: scaleX(1);
+}
+
+/* ──────────────── Legacy animation shims ──────────────── */
+/* MerchantFeeAnalysis / RelayForLife / admin still reference these.
+   Soften glow to cream/gold so they aren't jarring against new palette. */
 
 @keyframes gradient-shift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
-
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-20px); }
 }
-
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(196, 162, 101, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(196, 162, 101, 0.6); }
+  0%, 100% { box-shadow: 0 0 20px rgba(184, 149, 106, 0.25); }
+  50% { box-shadow: 0 0 40px rgba(184, 149, 106, 0.45); }
 }
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 8s ease infinite;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
 @keyframes pulse-glow-purple {
-  0%, 100% { box-shadow: 0 0 20px rgba(123, 45, 142, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(123, 45, 142, 0.6); }
+  0%, 100% { box-shadow: 0 0 20px rgba(123, 45, 142, 0.25); }
+  50% { box-shadow: 0 0 40px rgba(123, 45, 142, 0.45); }
+}
+.animate-gradient { background-size: 200% 200%; animation: gradient-shift 8s ease infinite; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-pulse-glow-purple { animation: pulse-glow-purple 3s ease-in-out infinite; }
+
+/* ──────────────── Reduced motion ──────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .will-reveal { opacity: 1; transform: none; }
+  .rule-draw { transform: scaleX(1); }
 }
 
-.animate-pulse-glow-purple {
-  animation: pulse-glow-purple 3s ease-in-out infinite;
+/* ──────────────── Focus ──────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Hide native cursor only on the body when custom cursor is active */
+body.has-cursor * {
+  cursor: none !important;
+}
+body.has-cursor input,
+body.has-cursor textarea,
+body.has-cursor select {
+  cursor: text !important;
+}
+
+/* ──────────────── Print (preserved from pre-v2 for /merchant-fee-analysis) ──────────────── */
 
 @media print {
   header, footer, .print\:hidden { display: none !important; }

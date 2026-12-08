@@ -1,124 +1,111 @@
+"use client";
+
 import Link from "next/link";
-import Image from "next/image";
-import { FiLinkedin, FiTwitter, FiFacebook } from "react-icons/fi";
 
-const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "Solutions", href: "/#features" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
-];
-
-const services = [
-  "Credit Card Processing",
-  "Website Design",
-  "Online Ordering",
-  "Custom Solutions",
-  "Fee Analysis",
-  "Charitable Giving",
-];
-
-const socialLinks = [
-  { icon: FiLinkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: FiTwitter, href: "https://x.com", label: "X (Twitter)" },
-  { icon: FiFacebook, href: "https://facebook.com", label: "Facebook" },
+const columns = [
+  {
+    title: "Services",
+    links: [
+      { label: "Card processing", href: "/#services" },
+      { label: "POS systems", href: "/#services" },
+      { label: "Online & mobile", href: "/#services" },
+      { label: "Website design", href: "/#services" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "Story", href: "/story" },
+      { label: "Give Back", href: "/#give-back" },
+      { label: "Relay For Life", href: "/relay-for-life" },
+      { label: "Contact", href: "/#contact" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Common questions", href: "/#faq" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "Free fee analysis", href: "/merchant-fee-analysis" },
+      { label: "Admin", href: "/admin/login" },
+    ],
+  },
 ];
 
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-dark text-gray-300">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center gap-2">
-              <Image
-                src="/GenPayLogo.png"
-                alt="Generosity Pays"
-                width={52}
-                height={52}
-                className="h-13 w-13 object-contain"
-                style={{ filter: "brightness(0) invert(1)" }}
-              />
-              <h3 className="text-2xl font-bold text-white">Generosity Pays</h3>
-            </div>
-            <p className="mt-3 text-xs font-medium tracking-[0.18em] uppercase text-primary/80">
-              Family-Owned &amp; Operated
+    <footer className="bg-cream text-ink border-t border-ink/10">
+      <div className="mx-auto max-w-[1360px] px-6 lg:px-10 pt-20 pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 pb-14 border-b border-ink/10">
+          <div className="lg:col-span-5">
+            <Link
+              href="/"
+              data-cursor="Home"
+              className="int-link text-[15px] font-semibold tracking-tight text-ink"
+            >
+              Generosity<span className="text-gold">.</span>Pays
+            </Link>
+
+            <p className="mt-6 text-ink/70 text-[17px] leading-snug max-w-sm">
+              A family-run merchant services company in California. Processing that
+              answers the phone — and gives back by default.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-gray-400">
-              A family-run merchant services company offering payment
-              processing, website design, and online ordering — with a portion
-              of every transaction going to the causes you care about.
-            </p>
-            <div className="mt-6 flex gap-4">
-              {socialLinks.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-800 text-gray-400 transition-colors hover:bg-primary hover:text-dark"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              ))}
+
+            <div className="mt-10 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-[14px]">
+              <span className="text-ink/40 pt-1 text-[12px] tracking-wide">Call</span>
+              <a href="tel:+16613883658" className="int-link text-ink hover:text-gold-dark tabular-nums">
+                (661) 388-3658
+              </a>
+              <span className="text-ink/40 pt-1 text-[12px] tracking-wide">Email</span>
+              <a href="mailto:hello@generositypays.net" className="int-link text-ink hover:text-gold-dark break-all">
+                hello@generositypays.net
+              </a>
+              <span className="text-ink/40 pt-1 text-[12px] tracking-wide">Based</span>
+              <span className="text-ink/75">
+                California · Serving merchants nationwide
+              </span>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-lg font-semibold text-white">Quick Links</h4>
-            <ul className="mt-4 space-y-3">
-              {quickLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <Link
-                    href={href}
-                    className="text-sm text-gray-400 transition-colors hover:text-primary"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="text-lg font-semibold text-white">Services</h4>
-            <ul className="mt-4 space-y-3">
-              {services.map((service) => (
-                <li key={service}>
-                  <span className="text-sm text-gray-400">{service}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="text-lg font-semibold text-white">Contact</h4>
-            <ul className="mt-4 space-y-3">
-              <li>
-                <a
-                  href="mailto:hello@generositypays.net"
-                  className="text-sm text-gray-400 transition-colors hover:text-primary"
-                >
-                  hello@generositypays.net
-                </a>
-              </li>
-            </ul>
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-10">
+            {columns.map((col) => (
+              <div key={col.title}>
+                <h3 className="text-[12px] text-ink/40 tracking-wide mb-5">
+                  {col.title}
+                </h3>
+                <ul className="space-y-3">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="int-link text-[15px] text-ink/80 hover:text-gold-dark transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-gray-700">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <p className="text-center text-sm text-muted">
-            &copy; 2025 Generosity Pays. All rights reserved.
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-sm text-ink/55">
+          <p>
+            © {year} Generosity Pays. All rights reserved. · A family-owned
+            merchant services company.
           </p>
+          <div className="flex items-center gap-5 text-[11px] tracking-[0.22em] text-ink/40 font-medium">
+            <span>VISA</span>
+            <span aria-hidden className="h-3 w-px bg-ink/15" />
+            <span>MASTERCARD</span>
+            <span aria-hidden className="h-3 w-px bg-ink/15" />
+            <span>AMEX</span>
+            <span aria-hidden className="h-3 w-px bg-ink/15" />
+            <span>DISCOVER</span>
+          </div>
         </div>
       </div>
     </footer>

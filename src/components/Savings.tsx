@@ -1,207 +1,248 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Reveal from "./Reveal";
 
-interface ComparisonItem {
-  label: string;
-  value: string;
-  highlight?: boolean;
-}
+/**
+ * Give Back — the signature interactive moment on the home page.
+ *
+ * A grid of tiny ink dots represents the stream of transactions on your
+ * account. A small subset (the "give-back portion") glows gold and
+ * migrates toward a sage anchor on the right labeled "to cause." The
+ * migration auto-plays in a slow loop and accelerates on hover.
+ *
+ * Intentionally restrained: 54 dots total, ~5 move at any time, no bright
+ * colors beyond the palette, respects prefers-reduced-motion by freezing
+ * the migration (the structure stays visible, nothing animates).
+ */
 
-interface ComparisonCard {
-  title: string;
-  items: ComparisonItem[];
-  total: string;
-  variant: "traditional" | "generosity";
-}
+type Dot = {
+  gx: number; // grid position
+  gy: number;
+};
 
-const comparisonCards: ComparisonCard[] = [
-  {
-    title: "Traditional Processing",
-    items: [
-      { label: "Transparency", value: "Hidden fees common" },
-      { label: "Charitable giving", value: "None" },
-      { label: "Dedicated support", value: "Limited" },
-      { label: "Statement reviews", value: "Not offered" },
-    ],
-    total: "Processing only",
-    variant: "traditional",
-  },
-  {
-    title: "Generosity Pays",
-    items: [
-      { label: "Transparency", value: "Fully transparent", highlight: true },
-      { label: "Charitable giving", value: "Every transaction", highlight: true },
-      { label: "Dedicated support", value: "Always available", highlight: true },
-      { label: "Statement reviews", value: "Free & ongoing", highlight: true },
-    ],
-    total: "Processing with purpose",
-    variant: "generosity",
-  },
-];
+const COLS = 9;
+const ROWS = 6;
+const TOTAL = COLS * ROWS;
+const GIVE_RATIO = 0.1; // ~10% of transactions
 
-function ComparisonCardComponent({ card }: { card: ComparisonCard }) {
-  const isTraditional = card.variant === "traditional";
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: isTraditional ? 0 : 0.15, ease: "easeOut" }}
-      className={`relative flex flex-col rounded-2xl p-8 ${
-        isTraditional
-          ? "bg-red-950/40 border border-red-500/20"
-          : "bg-primary/10 border-2 border-primary/50 shadow-lg shadow-primary/10"
-      }`}
-    >
-      {/* Recommended badge */}
-      {!isTraditional && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-bold uppercase tracking-wider text-dark shadow-md">
-          Recommended
-        </div>
-      )}
-
-      <h3
-        className={`mb-6 text-center text-xl font-bold ${
-          isTraditional ? "text-red-300" : "text-primary-light"
-        }`}
-      >
-        {card.title}
-      </h3>
-
-      <ul className="flex-1 space-y-4">
-        {card.items.map((item) => (
-          <li key={item.label} className="flex items-center justify-between">
-            <span className="text-sm text-gray-400">{item.label}</span>
-            <span
-              className={`text-sm font-semibold ${
-                item.highlight
-                  ? "text-primary-light"
-                  : isTraditional
-                  ? "text-red-300"
-                  : "text-white"
-              }`}
-            >
-              {item.value}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      {/* Divider */}
-      <div
-        className={`my-6 h-px ${
-          isTraditional ? "bg-red-500/20" : "bg-primary/30"
-        }`}
-      />
-
-      {/* Bottom line */}
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-gray-400">
-          The Bottom Line
-        </span>
-        <span
-          className={`text-lg font-bold ${
-            isTraditional ? "text-red-400" : "text-primary-light"
-          }`}
-        >
-          {card.total}
-        </span>
-      </div>
-    </motion.div>
+export default function GiveBack() {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [tick, setTick] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(() =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
-}
 
-export default function Savings() {
+  const dots: Dot[] = useMemo(
+    () =>
+      Array.from({ length: TOTAL }, (_, i) => ({
+        gx: i % COLS,
+        gy: Math.floor(i / COLS),
+      })),
+    []
+  );
+
+  useEffect(() => {
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setReduceMotion(mql.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  // Slow auto-tick so a few dots migrate even when idle. Faster on hover.
+  useEffect(() => {
+    if (reduceMotion) return;
+    const period = hovered ? 900 : 2200;
+    const id = window.setInterval(() => setTick((t) => (t + 1) % 9999), period);
+    return () => window.clearInterval(id);
+  }, [hovered, reduceMotion]);
+
+  // Pick the migrating dots for this tick — a stable pseudo-random slice.
+  const migrating = useMemo(() => {
+    const giveCount = Math.max(3, Math.round(TOTAL * GIVE_RATIO));
+    const set = new Set<number>();
+    let seed = tick * 2654435761;
+    while (set.size < giveCount) {
+      seed = (seed * 48271) % 2147483647;
+      set.add(Math.abs(seed) % TOTAL);
+    }
+    return set;
+  }, [tick]);
+
   return (
     <section
-      id="savings"
-      className="relative overflow-hidden py-24"
-      style={{
-        background: "linear-gradient(135deg, #1A1714 0%, #2D2A26 50%, #1A1714 100%)",
-      }}
+      id="give-back"
+      className="relative bg-ink text-cream py-28 md:py-40 border-t border-ink"
     >
-      {/* Subtle background texture */}
-      <div className="absolute inset-0">
-        <Image
-          src="/images/hero-merchants.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-[0.07] mix-blend-luminosity"
-        />
-      </div>
-
-      {/* Subtle decorative glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full opacity-15"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(196, 162, 101, 0.15), transparent 70%)",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="mb-16 text-center"
-        >
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            The Generosity Pays Difference
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-primary-light/70">
-            Payment processing built on transparency, quality, and purpose.
-          </p>
-        </motion.div>
-
-        {/* Comparison cards */}
-        <div className="mx-auto max-w-4xl">
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="mb-10 text-center text-2xl font-semibold text-white"
-          >
-            What Sets Us Apart
-          </motion.h3>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-            {comparisonCards.map((card) => (
-              <ComparisonCardComponent key={card.variant} card={card} />
-            ))}
+      <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
+        {/* Head */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 md:pb-20">
+          <div className="lg:col-span-7">
+            <Reveal className="text-[12px] text-cream/50 tracking-wide mb-5">
+              The give-back
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h2 className="display text-cream text-[clamp(2rem,6vw,5rem)]">
+                A line item on our side.{" "}
+                <span className="text-sage-light">Not yours.</span>
+              </h2>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-5 lg:pt-5">
+            <Reveal delay={0.2}>
+              <p className="text-lg text-cream/70 leading-relaxed max-w-md">
+                It isn&apos;t a round-up at checkout. It isn&apos;t a surcharge. Each
+                month, a portion of the margin we earn on your account goes to the
+                cause you choose — automatically, at no cost added to your rate.
+              </p>
+            </Reveal>
           </div>
         </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-          className="mt-16 text-center"
+        {/* The interactive moment */}
+        <Reveal
+          as="div"
+          delay={0.1}
+          className="relative mt-4 border border-cream/10 rounded-sm overflow-hidden"
         >
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-block"
+          <div
+            ref={wrapRef}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            className="relative grid grid-cols-1 lg:grid-cols-[1fr_auto_200px] items-stretch"
+            data-cursor={hovered ? "Hover" : undefined}
           >
-            <Link
-              href="#contact"
-              className="inline-flex items-center justify-center rounded-full bg-primary px-10 py-4 text-lg font-semibold text-dark shadow-lg shadow-primary/30 transition-colors duration-300 hover:bg-primary-dark"
+            {/* Left — Transactions grid */}
+            <div className="relative p-10 md:p-14 min-h-[320px] md:min-h-[380px] bg-ink">
+              <p className="text-[11px] tracking-[0.22em] uppercase text-cream/40 mb-6">
+                Your transactions · last 30 days
+              </p>
+
+              {/* Dot grid */}
+              <div
+                className="relative w-full"
+                style={{ aspectRatio: `${COLS} / ${ROWS}`, maxWidth: 520 }}
+              >
+                {dots.map((d, i) => {
+                  const isMigrating = migrating.has(i);
+                  // Dot grid cell size in % of parent
+                  const cx = ((d.gx + 0.5) / COLS) * 100;
+                  const cy = ((d.gy + 0.5) / ROWS) * 100;
+                  return (
+                    <span
+                      key={i}
+                      className="absolute h-[6px] w-[6px] md:h-[8px] md:w-[8px] -ml-[3px] -mt-[3px] md:-ml-[4px] md:-mt-[4px] rounded-full will-change-transform"
+                      style={{
+                        left: `${cx}%`,
+                        top: `${cy}%`,
+                        background: isMigrating
+                          ? "var(--color-gold)"
+                          : "rgba(245, 241, 232, 0.35)",
+                        transform: isMigrating
+                          ? "translate(120px, 0) scale(1.1)"
+                          : "translate(0, 0) scale(1)",
+                        transition:
+                          "transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease",
+                      }}
+                    />
+                  );
+                })}
+              </div>
+
+              {/* Caption under the grid */}
+              <div className="mt-10 flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-cream/40">
+                <span>{TOTAL} swipes · representative sample</span>
+                <span className="text-gold-light">{migrating.size} routed</span>
+              </div>
+            </div>
+
+            {/* Middle — the diversion arrow */}
+            <div className="hidden lg:flex items-center justify-center bg-ink border-l border-r border-cream/10 px-6">
+              <svg
+                width="48"
+                height="120"
+                viewBox="0 0 48 120"
+                fill="none"
+                aria-hidden
+                className="text-sage-light/70"
+              >
+                <path
+                  d="M4 10 Q 24 60, 44 110"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeDasharray="2 4"
+                />
+                <path
+                  d="M38 104 L 44 110 L 40 118"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+              </svg>
+            </div>
+
+            {/* Right — Cause anchor */}
+            <div className="relative p-10 md:p-14 bg-sage text-cream min-h-[320px] md:min-h-[380px] flex flex-col justify-between">
+              <p className="text-[11px] tracking-[0.22em] uppercase text-cream/70">
+                To your cause
+              </p>
+
+              <div>
+                <p className="text-[32px] md:text-[44px] font-semibold tracking-tight leading-none">
+                  10%
+                </p>
+                <p className="mt-2 text-sm text-cream/80 leading-snug">
+                  of our margin on your account, routed monthly to the 501(c)(3) you
+                  choose.
+                </p>
+              </div>
+
+              <ul className="text-[11px] text-cream/75 space-y-1.5 tracking-wide">
+                <li>— American Cancer Society</li>
+                <li>— Youth Empowerment</li>
+                <li>— Special Olympics</li>
+                <li>— Your 501(c)(3)</li>
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Supporting line */}
+        <Reveal
+          delay={0.25}
+          className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+        >
+          <p className="text-cream/75 leading-relaxed max-w-xl">
+            Same card networks. Same next-day deposits. Same terminal on your counter.
+            The difference is a line of fine print your customers would want to read.
+          </p>
+          <Link
+            href="/relay-for-life"
+            data-cursor="Read →"
+            className="int-link inline-flex items-center gap-3 text-cream pb-1 border-b border-sage-light hover:text-sage-light transition-colors"
+          >
+            See our Relay For Life work
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
             >
-              Discover Your Impact
-            </Link>
-          </motion.div>
-        </motion.div>
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </Link>
+        </Reveal>
       </div>
     </section>
   );
