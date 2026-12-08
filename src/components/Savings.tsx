@@ -61,10 +61,13 @@ export default function GiveBack() {
   }, [hovered, reduceMotion]);
 
   // Pick the migrating dots for this tick — a stable pseudo-random slice.
+  // Seed with (tick + 1) so tick=0 (the SSR + initial mount value) still
+  // produces a non-zero seed; a zero seed collapses the LCG to a fixed point
+  // and the while-loop never terminates, hanging server render.
   const migrating = useMemo(() => {
     const giveCount = Math.max(3, Math.round(TOTAL * GIVE_RATIO));
     const set = new Set<number>();
-    let seed = tick * 2654435761;
+    let seed = ((tick + 1) * 2654435761) % 2147483647 || 1;
     while (set.size < giveCount) {
       seed = (seed * 48271) % 2147483647;
       set.add(Math.abs(seed) % TOTAL);
