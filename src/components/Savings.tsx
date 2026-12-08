@@ -1,207 +1,144 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import MarqueeTicker from "./MarqueeTicker";
 
-interface ComparisonItem {
-  label: string;
-  value: string;
-  highlight?: boolean;
-}
-
-interface ComparisonCard {
-  title: string;
-  items: ComparisonItem[];
-  total: string;
-  variant: "traditional" | "generosity";
-}
-
-const comparisonCards: ComparisonCard[] = [
-  {
-    title: "Traditional Processing",
-    items: [
-      { label: "Transparency", value: "Hidden fees common" },
-      { label: "Charitable giving", value: "None" },
-      { label: "Dedicated support", value: "Limited" },
-      { label: "Statement reviews", value: "Not offered" },
-    ],
-    total: "Processing only",
-    variant: "traditional",
-  },
-  {
-    title: "Generosity Pays",
-    items: [
-      { label: "Transparency", value: "Fully transparent", highlight: true },
-      { label: "Charitable giving", value: "Every transaction", highlight: true },
-      { label: "Dedicated support", value: "Always available", highlight: true },
-      { label: "Statement reviews", value: "Free & ongoing", highlight: true },
-    ],
-    total: "Processing with purpose",
-    variant: "generosity",
-  },
+const CAUSES = [
+  "AMERICAN CANCER SOCIETY",
+  "YOUTH EMPOWERMENT",
+  "SPECIAL OLYMPICS",
+  "LOCAL FOOD BANKS",
+  "RELAY FOR LIFE",
+  "YOUR 501(c)(3)",
 ];
 
-function ComparisonCardComponent({ card }: { card: ComparisonCard }) {
-  const isTraditional = card.variant === "traditional";
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: isTraditional ? 0 : 0.15, ease: "easeOut" }}
-      className={`relative flex flex-col rounded-2xl p-8 ${
-        isTraditional
-          ? "bg-red-950/40 border border-red-500/20"
-          : "bg-primary/10 border-2 border-primary/50 shadow-lg shadow-primary/10"
-      }`}
-    >
-      {/* Recommended badge */}
-      {!isTraditional && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-bold uppercase tracking-wider text-dark shadow-md">
-          Recommended
-        </div>
-      )}
-
-      <h3
-        className={`mb-6 text-center text-xl font-bold ${
-          isTraditional ? "text-red-300" : "text-primary-light"
-        }`}
-      >
-        {card.title}
-      </h3>
-
-      <ul className="flex-1 space-y-4">
-        {card.items.map((item) => (
-          <li key={item.label} className="flex items-center justify-between">
-            <span className="text-sm text-gray-400">{item.label}</span>
-            <span
-              className={`text-sm font-semibold ${
-                item.highlight
-                  ? "text-primary-light"
-                  : isTraditional
-                  ? "text-red-300"
-                  : "text-white"
-              }`}
-            >
-              {item.value}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      {/* Divider */}
-      <div
-        className={`my-6 h-px ${
-          isTraditional ? "bg-red-500/20" : "bg-primary/30"
-        }`}
-      />
-
-      {/* Bottom line */}
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-gray-400">
-          The Bottom Line
-        </span>
-        <span
-          className={`text-lg font-bold ${
-            isTraditional ? "text-red-400" : "text-primary-light"
-          }`}
-        >
-          {card.total}
-        </span>
-      </div>
-    </motion.div>
-  );
-}
-
+/**
+ * Give-back section — second big moment after the hero.
+ *
+ * Full-bleed photo backdrop (barista + card tap), warm veil, massive
+ * "10%" display number on the left, written-out routing explanation on
+ * the right, and a cause-name marquee at the bottom.
+ */
 export default function Savings() {
   return (
     <section
-      id="savings"
-      className="relative overflow-hidden py-24"
-      style={{
-        background: "linear-gradient(135deg, #1A1714 0%, #2D2A26 50%, #1A1714 100%)",
-      }}
+      id="give-back"
+      className="relative bg-ink text-paper py-24 md:py-36 overflow-hidden"
     >
-      {/* Subtle background texture */}
+      {/* Backdrop photo — darker treatment */}
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-merchants.jpg"
-          alt=""
+          src="/brand/pos-counter.jpg"
+          alt="A customer handing a credit card to a shopkeeper standing at a POS stand"
           fill
           sizes="100vw"
-          className="object-cover opacity-[0.07] mix-blend-luminosity"
+          className="object-cover object-center opacity-30"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(10,9,6,0.96) 0%, rgba(10,9,6,0.85) 45%, rgba(10,9,6,0.7) 100%)",
+          }}
+          aria-hidden
         />
       </div>
 
-      {/* Subtle decorative glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full opacity-15"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(196, 162, 101, 0.15), transparent 70%)",
-        }}
-      />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* LEFT — the big number */}
+          <div className="lg:col-span-6">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="eyebrow text-amber">The give-back</span>
+              <span className="h-px w-10 bg-amber/60" aria-hidden />
+            </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="mb-16 text-center"
-        >
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            The Generosity Pays Difference
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-primary-light/70">
-            Payment processing built on transparency, quality, and purpose.
-          </p>
-        </motion.div>
+            <div className="relative inline-flex items-start">
+              <span className="display text-[clamp(8rem,22vw,20rem)] text-amber-bright leading-[0.82] tracking-[-0.06em]">
+                10
+              </span>
+              <span className="display text-[clamp(3rem,7vw,6rem)] text-amber mt-4 ml-1 leading-none">
+                %
+              </span>
+            </div>
 
-        {/* Comparison cards */}
-        <div className="mx-auto max-w-4xl">
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="mb-10 text-center text-2xl font-semibold text-white"
-          >
-            What Sets Us Apart
-          </motion.h3>
+            <p className="mt-2 mono-chip text-paper-mute">
+              OF OUR MARGIN · EVERY MONTH · TO A CAUSE YOU PICK
+            </p>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-            {comparisonCards.map((card) => (
-              <ComparisonCardComponent key={card.variant} card={card} />
-            ))}
+            <div className="mt-10 max-w-md space-y-5 text-[16.5px] text-paper-dim leading-relaxed">
+              <p>
+                Not a round-up at checkout. Not a surcharge your customers see.
+                A line on our side of the ledger that moves money toward the
+                501(c)(3) you choose, every month, automatically.
+              </p>
+              <p className="text-paper">
+                Your checkout stays normal. Your statements stay clean. The
+                cause on the receipt — that one's up to you.
+              </p>
+            </div>
+          </div>
+
+          {/* RIGHT — the receipt-styled breakdown */}
+          <div className="lg:col-span-5 lg:col-start-8 lg:pt-6">
+            <div className="rounded-xl border border-amber/25 bg-ink-1/75 backdrop-blur-sm p-7 lg:p-8 font-mono">
+              <div className="flex items-center justify-between mb-5">
+                <span className="mono-chip text-amber">GP · GIVE-BACK LEDGER</span>
+                <span className="mono-chip text-paper-mute">MONTHLY</span>
+              </div>
+
+              <ul className="space-y-[10px] text-[13.5px]">
+                {[
+                  ["Processing revenue", "$14,285.00", "100%"],
+                  ["— Interchange & network fees", "($9,428.10)", "-66%"],
+                  ["— Our overhead", "($3,428.40)", "-24%"],
+                  ["— Our margin", "$1,428.50", "10%"],
+                  ["— Routed to your cause", "$142.85", "10% of margin"],
+                ].map(([label, amt, pct]) => (
+                  <li key={label} className="flex items-baseline justify-between gap-3 tabular-nums">
+                    <span className="text-paper-mute">{label}</span>
+                    <span className="flex items-baseline gap-3">
+                      <span className="text-paper">{amt}</span>
+                      <span className="w-20 text-right text-paper-faint text-[11px]">{pct}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-5 pt-5 border-t border-amber/30 flex items-baseline justify-between">
+                <span className="mono-chip text-amber">YOUR CAUSE RECEIVES</span>
+                <span className="display tabular-nums text-amber-bright text-[22px]">
+                  $142.85/mo
+                </span>
+              </div>
+
+              <p className="mt-4 text-[11px] text-paper-faint tracking-wide">
+                Sample math on an average small-merchant month. Real numbers scale with your volume — every statement shows the exact figure routed.
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-2 rounded-full border border-amber text-amber px-5 py-3 text-[13px] font-semibold hover:bg-amber hover:text-ink transition-colors"
+              >
+                Pick my cause
+              </Link>
+              <Link
+                href="/story"
+                className="mono-chip text-paper-dim hover:text-paper transition-colors"
+              >
+                Read the story →
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-          className="mt-16 text-center"
-        >
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-block"
-          >
-            <Link
-              href="#contact"
-              className="inline-flex items-center justify-center rounded-full bg-primary px-10 py-4 text-lg font-semibold text-dark shadow-lg shadow-primary/30 transition-colors duration-300 hover:bg-primary-dark"
-            >
-              Discover Your Impact
-            </Link>
-          </motion.div>
-        </motion.div>
+        {/* Cause marquee */}
+        <div className="mt-20 border-y border-line-strong py-4">
+          <MarqueeTicker items={CAUSES} variant="amber" speed="normal" separator="◆" />
+        </div>
       </div>
     </section>
   );

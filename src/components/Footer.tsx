@@ -1,124 +1,97 @@
-import Link from "next/link";
-import Image from "next/image";
-import { FiLinkedin, FiTwitter, FiFacebook } from "react-icons/fi";
+"use client";
 
-const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "Solutions", href: "/#features" },
-  { label: "About", href: "/#about" },
+import Link from "next/link";
+
+const COL_SERVICES = [
+  { label: "Card processing", href: "/#services" },
+  { label: "POS systems", href: "/#services" },
+  { label: "Online ordering", href: "/#services" },
+  { label: "Statement review", href: "/merchant-fee-analysis" },
+  { label: "Website design", href: "/#services" },
+];
+
+const COL_COMPANY = [
+  { label: "Our story", href: "/story" },
+  { label: "Impact", href: "/impact" },
+  { label: "Relay For Life", href: "/relay-for-life" },
   { label: "Contact", href: "/#contact" },
 ];
 
-const services = [
-  "Credit Card Processing",
-  "Website Design",
-  "Online Ordering",
-  "Custom Solutions",
-  "Fee Analysis",
-  "Charitable Giving",
-];
-
-const socialLinks = [
-  { icon: FiLinkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: FiTwitter, href: "https://x.com", label: "X (Twitter)" },
-  { icon: FiFacebook, href: "https://facebook.com", label: "Facebook" },
-];
-
 export default function Footer() {
+  const year = new Date().getFullYear();
   return (
-    <footer className="bg-dark text-gray-300">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center gap-2">
-              <Image
-                src="/GenPayLogo.png"
-                alt="Generosity Pays"
-                width={52}
-                height={52}
-                className="h-13 w-13 object-contain"
-                style={{ filter: "brightness(0) invert(1)" }}
-              />
-              <h3 className="text-2xl font-bold text-white">Generosity Pays</h3>
-            </div>
-            <p className="mt-3 text-xs font-medium tracking-[0.18em] uppercase text-primary/80">
-              Family-Owned &amp; Operated
+    <footer className="relative bg-ink text-paper border-t border-line">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-10 pt-20 pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16">
+          {/* Brand block */}
+          <div className="lg:col-span-5">
+            <Link href="/" className="text-[20px] font-semibold tracking-tight text-paper">
+              Generosity<span className="text-amber">.</span>Pays
+            </Link>
+            <p className="mt-4 text-[15.5px] text-paper-dim leading-relaxed max-w-sm">
+              Family-owned merchant services. Honest processing, white-glove service,
+              and 10% of our margin routed to the cause you pick.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-gray-400">
-              A family-run merchant services company offering payment
-              processing, website design, and online ordering — with a portion
-              of every transaction going to the causes you care about.
-            </p>
-            <div className="mt-6 flex gap-4">
-              {socialLinks.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-800 text-gray-400 transition-colors hover:bg-primary hover:text-dark"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              ))}
+            <div className="mt-6 flex flex-col gap-2 text-[14px] text-paper-dim">
+              <a href="tel:+16613883658" className="hover:text-paper transition-colors">
+                (661) 388-3658
+              </a>
+              <a href="mailto:hello@generositypays.com" className="hover:text-paper transition-colors">
+                hello@generositypays.com
+              </a>
+              <span className="mono-chip text-paper-faint pt-2">
+                BAKERSFIELD · CALIFORNIA
+              </span>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-lg font-semibold text-white">Quick Links</h4>
-            <ul className="mt-4 space-y-3">
-              {quickLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <Link
-                    href={href}
-                    className="text-sm text-gray-400 transition-colors hover:text-primary"
-                  >
-                    {label}
+          {/* Nav columns */}
+          <div className="lg:col-span-3">
+            <div className="mono-chip text-paper-faint mb-4">Services</div>
+            <ul className="space-y-3">
+              {COL_SERVICES.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="text-[14.5px] text-paper-dim hover:text-paper transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-2">
+            <div className="mono-chip text-paper-faint mb-4">Company</div>
+            <ul className="space-y-3">
+              {COL_COMPANY.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="text-[14.5px] text-paper-dim hover:text-paper transition-colors">
+                    {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4 className="text-lg font-semibold text-white">Services</h4>
-            <ul className="mt-4 space-y-3">
-              {services.map((service) => (
-                <li key={service}>
-                  <span className="text-sm text-gray-400">{service}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="text-lg font-semibold text-white">Contact</h4>
-            <ul className="mt-4 space-y-3">
-              <li>
-                <a
-                  href="mailto:hello@generositypays.net"
-                  className="text-sm text-gray-400 transition-colors hover:text-primary"
-                >
-                  hello@generositypays.net
-                </a>
-              </li>
-            </ul>
+          {/* CTA stub */}
+          <div className="lg:col-span-2">
+            <div className="mono-chip text-paper-faint mb-4">Get started</div>
+            <Link
+              href="/merchant-fee-analysis"
+              className="inline-flex items-center gap-2 rounded-full bg-amber text-ink px-5 py-3 text-[13px] font-semibold hover:bg-amber-bright transition-colors"
+            >
+              Free analysis
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </Link>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-gray-700">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <p className="text-center text-sm text-muted">
-            &copy; 2025 Generosity Pays. All rights reserved.
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-5 pt-8 border-t border-line text-[12.5px] text-paper-faint">
+          <span>© {year} Generosity Pays · A family-owned California business.</span>
+          <span className="mono-chip">
+            POWERED BY REAL PEOPLE · ANSWERED ON THE FIRST RING
+          </span>
         </div>
       </div>
     </footer>

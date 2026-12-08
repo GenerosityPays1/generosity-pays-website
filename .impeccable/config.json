@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-08T20:02:48.237Z",
+        "reason": "user confirmed on 2026-12-08: a single warm gradient on one headline word is the sanctioned hero accent treatment per project_design_direction.md (references Common Ground, North & Blade). Only ONE class (.amber-accent) uses it and it's documented."
+      }
+    ]
+  }
+}

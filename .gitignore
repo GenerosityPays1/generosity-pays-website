@@ -52,3 +52,6 @@ next-env.d.ts
 
 # backups
 /backups/
+
+# Impeccable hook cache — local only
+.impeccable/hook.cache.json

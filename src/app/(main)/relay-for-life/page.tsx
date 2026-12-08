@@ -16,5 +16,9 @@ export const metadata: Metadata = {
 };
 
 export default function RelayForLifePage() {
-  return <RelayForLife />;
+  return (
+    <div className="bg-warm text-gray-900">
+      <RelayForLife />
+    </div>
+  );
 }

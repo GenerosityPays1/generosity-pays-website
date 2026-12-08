@@ -1,10 +1,9 @@
 import Hero from "@/components/Hero";
-import HowItWorks from "@/components/HowItWorks";
 import Features from "@/components/Features";
-import FeeCalculator from "@/components/FeeCalculator";
 import Savings from "@/components/Savings";
-import About from "@/components/About";
+import HowItWorks from "@/components/HowItWorks";
 import Testimonials from "@/components/Testimonials";
+import About from "@/components/About";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 
@@ -12,12 +11,11 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <HowItWorks />
       <Features />
-      <FeeCalculator />
       <Savings />
-      <About />
+      <HowItWorks />
       <Testimonials />
+      <About />
       <FAQ />
       <Contact />
     </>

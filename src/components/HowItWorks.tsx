@@ -1,132 +1,94 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { HiDocumentText, HiSearch, HiHeart } from "react-icons/hi";
-import { IconType } from "react-icons";
+import Link from "next/link";
 
-interface Step {
-  number: number;
-  title: string;
-  description: string;
-  icon: IconType;
-}
-
-const steps: Step[] = [
+const STEPS = [
   {
-    number: 1,
-    title: "Submit Your Statement",
-    description:
-      "Upload your current processing statement for our team to review.",
-    icon: HiDocumentText,
+    n: "01",
+    title: "Send your last statement",
+    copy: "Upload a PDF or snap a photo of the processor statement you got last month. Thirty seconds, no form to fight with.",
+    chip: "72 HR TURNAROUND",
   },
   {
-    number: 2,
-    title: "We Review Your Processing",
-    description:
-      "Our experts review your statement to ensure you're getting the best service — and identify any savings along the way.",
-    icon: HiSearch,
+    n: "02",
+    title: "Get a written proposal",
+    copy: "We red-pen the line items — interchange, markup, downgrades, junk fees — and send back a plain written comparison.",
+    chip: "NOT A SALES CALL",
   },
   {
-    number: 3,
-    title: "Process & Give Back",
-    description:
-      "Every transaction through Generosity Pays supports charitable causes — whether or not your fees change.",
-    icon: HiHeart,
+    n: "03",
+    title: "Switch without a gap",
+    copy: "If the numbers work, we ship hardware, port the merchant ID, and have you running the new setup — and the give-back — by month end.",
+    chip: "SAME BATCH DEPOSIT WINDOW",
   },
 ];
 
-function StepCard({ step, index }: { step: Step; index: number }) {
-  const Icon = step.icon;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.15, ease: "easeOut" }}
-      whileHover={{ y: -6 }}
-      className="group relative flex flex-col items-center rounded-2xl bg-white p-8 text-center shadow-md transition-shadow duration-300 hover:shadow-xl"
-    >
-      {/* Step number badge */}
-      <div className="absolute -top-4 left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-primary text-sm font-bold text-dark shadow-md">
-        {step.number}
-      </div>
-
-      {/* Icon */}
-      <div className="mb-5 mt-2 flex h-16 w-16 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-        <Icon className="h-8 w-8" />
-      </div>
-
-      {/* Title */}
-      <h3 className="mb-3 text-xl font-semibold text-gray-900">{step.title}</h3>
-
-      {/* Description */}
-      <p className="leading-relaxed text-gray-500">{step.description}</p>
-    </motion.div>
-  );
-}
-
 export default function HowItWorks() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-
   return (
     <section
       id="how-it-works"
-      ref={sectionRef}
-      className="relative bg-warm py-24"
+      className="relative bg-ink-1 text-paper py-24 md:py-32 border-y border-line"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mb-16 text-center"
-        >
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            How It Works
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-gray-500">
-            Three simple steps to start giving back
-          </p>
-        </motion.div>
-
-        {/* Steps grid with connecting line */}
-        <div className="relative">
-          {/* Connecting line - horizontal on desktop, vertical on mobile */}
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-8 hidden h-0.5 w-[calc(66.666%-4rem)] -translate-x-1/2 bg-gradient-to-r from-primary/20 via-primary/40 to-primary/20 md:block"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-gradient-to-b from-primary/20 via-primary/40 to-primary/20 md:hidden"
-          />
-
-          {/* Connecting dots - desktop only */}
-          {steps.map((_, i) => (
-            <motion.div
-              key={`dot-${i}`}
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: 0.3 + i * 0.15 }}
-              aria-hidden="true"
-              className="absolute top-[1.65rem] hidden h-3 w-3 -translate-x-1/2 rounded-full bg-primary md:block"
-              style={{
-                left: `${16.666 + i * 33.333}%`,
-              }}
-            />
-          ))}
-
-          {/* Step cards */}
-          <div className="relative grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
-            {steps.map((step, index) => (
-              <StepCard key={step.number} step={step} index={index} />
-            ))}
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16">
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="eyebrow text-amber">How it works</span>
+              <span className="h-px w-10 bg-amber/60" aria-hidden />
+            </div>
+            <h2 className="display text-[clamp(2rem,4.2vw,3.6rem)] text-paper">
+              Three steps.<br />
+              <span className="display-serif text-paper-dim">No pitch deck.</span>
+            </h2>
           </div>
+          <div className="lg:col-span-6 lg:col-start-7 self-end">
+            <p className="text-[17px] text-paper-dim leading-relaxed max-w-lg">
+              The entire onboarding, from the moment you hand us the statement
+              to the moment your new terminal lights up. If any step takes longer
+              than it should, you call the person who set it up.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line border border-line rounded-sm overflow-hidden">
+          {STEPS.map((step) => (
+            <article key={step.n} className="relative bg-ink-1 p-8 lg:p-10">
+              <div className="flex items-start justify-between mb-10">
+                <span className="display-serif text-[clamp(3.5rem,6vw,5.5rem)] text-amber leading-none">
+                  {step.n}
+                </span>
+                <span className="mono-chip text-paper-faint pt-5">
+                  STEP
+                </span>
+              </div>
+
+              <h3 className="display text-[clamp(1.1rem,1.5vw,1.45rem)] text-paper mb-3">
+                {step.title}
+              </h3>
+              <p className="text-[15px] text-paper-dim leading-relaxed mb-6">
+                {step.copy}
+              </p>
+              <div className="pt-4 border-t border-line">
+                <span className="mono-chip text-amber">{step.chip}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-wrap items-center gap-5">
+          <Link
+            href="/merchant-fee-analysis"
+            className="inline-flex items-center gap-3 rounded-full bg-amber text-ink px-7 py-4 text-[14px] font-semibold hover:bg-amber-bright transition-colors"
+          >
+            Send my last statement
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </Link>
+          <span className="mono-chip text-paper-mute">
+            Or call (661) 388-3658 · Mon–Fri · Real person
+          </span>
         </div>
       </div>
     </section>

@@ -1,145 +1,94 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { HiChevronDown } from "react-icons/hi";
+import { useState } from "react";
 
-interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-const faqItems: FAQItem[] = [
+const FAQS = [
   {
-    question: "How does the charitable giving program work?",
-    answer:
-      "Every transaction processed through Generosity Pays automatically supports charitable causes. A portion of each transaction is directed to vetted charitable organizations — at no additional cost to your business. You process payments as usual, and the giving happens behind the scenes.",
+    q: "What does a switch actually cost me?",
+    a: "Nothing. We buy out early-termination fees up to $500 and ship the new hardware at no charge. The first thing we ask for is the last statement so we can tell you in writing whether the switch makes financial sense.",
   },
   {
-    question: "Do I need to switch processors?",
-    answer:
-      "Not necessarily. We work with your existing setup when possible, or we can provide a seamless transition to our optimized processing platform. Either way, there's zero downtime for your business.",
+    q: "How is the 10% give-back routed?",
+    a: "You pick a 501(c)(3). We cut a check or route an ACH on the last business day of each month, from our margin — not your settlement. Your checkout, statements and batch deposits never see it.",
   },
   {
-    question: "Is the analysis really free?",
-    answer:
-      "Absolutely. Our analysis is 100% free with no obligation. We'll review your current processing statement so you can gain full clarity on your setup. If we identify savings opportunities, we'll share those too — all at no cost.",
+    q: "Which processors can you run on?",
+    a: "First Data/Fiserv, TSYS, Elavon, Worldpay. You pick the gateway; we stay the service layer and the point of contact when something goes wrong.",
   },
   {
-    question: "How long does the process take?",
-    answer:
-      "The initial analysis takes 24-48 hours. If you decide to switch, the transition typically takes 3-5 business days. You can continue processing payments normally throughout the entire process.",
+    q: "What if I already have good rates?",
+    a: "Then we tell you so in the written proposal. We only switch an account that comes out ahead on paper. Our reputation depends on the honest math far more than any one deal.",
   },
   {
-    question: "What makes Generosity Pays different from other processors?",
-    answer:
-      "We combine premium payment processing with a built-in charitable giving program. Every transaction supports real causes at no additional cost to you. Plus, you get transparent pricing, dedicated support, and ongoing statement reviews — the kind of service most processors don't offer.",
+    q: "Do you support online ordering?",
+    a: "Yes — through SkyTab, Clover, or a custom Next.js build we host. For restaurant clients, a basic ordering page is included with active processing.",
+  },
+  {
+    q: "Where are you based?",
+    a: "Bakersfield, California. We do most of our in-person installs across Kern, Tulare, and Fresno counties, and remote installs anywhere in California.",
   },
 ];
 
-function AccordionItem({
-  item,
-  isOpen,
-  onToggle,
-  index,
-}: {
-  item: FAQItem;
-  isOpen: boolean;
-  onToggle: () => void;
-  index: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.4, delay: index * 0.1, ease: "easeOut" }}
-      className={`rounded-xl bg-white shadow-sm transition-shadow duration-300 ${
-        !isOpen ? "hover:shadow-md" : "shadow-md"
-      }`}
-    >
-      <button
-        onClick={onToggle}
-        className="flex w-full items-center justify-between px-6 py-5 text-left"
-      >
-        <span className="pr-4 text-lg font-semibold text-gray-900">
-          {item.question}
-        </span>
-        <motion.span
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-          className="flex-shrink-0"
-        >
-          <HiChevronDown className="h-5 w-5 text-primary" />
-        </motion.span>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            key="content"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <div className="px-6 pb-5">
-              <p className="leading-relaxed text-gray-600">{item.answer}</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
-
 export default function FAQ() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-  const [openItems, setOpenItems] = useState<Set<number>>(new Set());
-
-  const toggleItem = (index: number) => {
-    setOpenItems((prev) => {
-      const next = new Set(prev);
-      if (next.has(index)) {
-        next.delete(index);
-      } else {
-        next.add(index);
-      }
-      return next;
-    });
-  };
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" ref={sectionRef} className="bg-warm py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mb-16 text-center"
-        >
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Frequently Asked Questions
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-gray-500">
-            Everything you need to know about Generosity Pays
-          </p>
-        </motion.div>
+    <section id="faq" className="relative bg-ink text-paper py-24 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="eyebrow text-amber">Common questions</span>
+              <span className="h-px w-10 bg-amber/60" aria-hidden />
+            </div>
+            <h2 className="display text-[clamp(2rem,4vw,3.5rem)] text-paper">
+              The answers<br />
+              <span className="display-serif text-paper-dim">most owners want.</span>
+            </h2>
+            <p className="mt-6 text-[16px] text-paper-dim leading-relaxed max-w-md">
+              Not here? Call the number at the top of the page. A real person
+              answers Monday through Friday.
+            </p>
+          </div>
 
-        {/* Accordion items */}
-        <div className="flex flex-col gap-4">
-          {faqItems.map((item, index) => (
-            <AccordionItem
-              key={index}
-              item={item}
-              index={index}
-              isOpen={openItems.has(index)}
-              onToggle={() => toggleItem(index)}
-            />
-          ))}
+          <div className="lg:col-span-7">
+            <ul className="divide-y divide-line border-y border-line">
+              {FAQS.map((f, i) => {
+                const isOpen = open === i;
+                return (
+                  <li key={i}>
+                    <button
+                      type="button"
+                      onClick={() => setOpen(isOpen ? null : i)}
+                      aria-expanded={isOpen}
+                      className="w-full flex items-start justify-between gap-6 text-left py-6 group"
+                    >
+                      <span className="flex items-start gap-4">
+                        <span className="mono-chip text-paper-faint pt-[6px]">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className={`text-[17px] md:text-[19px] ${isOpen ? "text-paper" : "text-paper-dim"} group-hover:text-paper transition-colors`}>
+                          {f.q}
+                        </span>
+                      </span>
+                      <span
+                        className={`mono-chip pt-[8px] transition-colors ${
+                          isOpen ? "text-amber" : "text-paper-mute"
+                        }`}
+                      >
+                        {isOpen ? "–" : "+"}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="pl-10 pr-10 pb-7 -mt-2 text-[15.5px] text-paper-dim leading-relaxed max-w-prose">
+                        {f.a}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
