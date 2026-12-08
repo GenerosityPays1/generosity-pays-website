@@ -143,6 +143,16 @@ export default function Contact() {
                 />
               </div>
 
+              <div className="pt-1 pb-1 flex items-start gap-3 border-t border-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-amber mt-[11px] shrink-0" aria-hidden>
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <p className="pt-[10px] text-[12.5px] text-paper-dim leading-relaxed">
+                  Contact info only — we never ask for card numbers, bank details, or passwords through this site. Payment setup happens on your processor&apos;s own secure page, after we talk.
+                </p>
+              </div>
+
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                 <span className="mono-chip text-paper-mute">WE REPLY WITHIN ONE BUSINESS DAY</span>
                 <button
