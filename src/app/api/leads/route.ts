@@ -100,7 +100,15 @@ export async function POST(request: NextRequest) {
 
     const newId = Number(result.lastInsertRowid);
     createNotification('new_lead', 'New Lead', `New ${lead_type} request from ${name}`, 'lead', newId);
-    notifyNewLead(name, lead_type, email);
+    notifyNewLead({
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+      leadType: lead_type,
+      businessName: business_name?.trim() ?? null,
+      phone: phone?.trim() ?? null,
+      monthlyVolume: monthly_volume ?? null,
+      statementFilename: statementFilename ?? null,
+    }).catch(() => {});
 
     return NextResponse.json({ success: true, id: newId }, { status: 201 });
   } catch {

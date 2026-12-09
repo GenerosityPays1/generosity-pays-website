@@ -56,6 +56,8 @@ async function migrate() {
       name TEXT NOT NULL,
       email TEXT NOT NULL,
       message TEXT NOT NULL,
+      business_name TEXT,
+      phone TEXT,
       read INTEGER DEFAULT 0,
       replied INTEGER DEFAULT 0,
       ip_address TEXT,
@@ -63,6 +65,10 @@ async function migrate() {
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `);
+
+  // Add business_name + phone to existing contacts tables (safe if column exists)
+  try { await client.execute('ALTER TABLE contacts ADD COLUMN business_name TEXT'); } catch {}
+  try { await client.execute('ALTER TABLE contacts ADD COLUMN phone TEXT'); } catch {}
 
   await client.execute(`
     CREATE TABLE IF NOT EXISTS admin_users (

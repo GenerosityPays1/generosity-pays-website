@@ -96,7 +96,21 @@ export async function POST(request: NextRequest) {
       'lead',
       newId
     );
-    await notifyNewLead(contact_name, 'calculator', email);
+    notifyNewLead({
+      name: contact_name.trim(),
+      email: email.trim().toLowerCase(),
+      leadType: 'calculator',
+      businessName: business_name.trim(),
+      phone: phone?.trim() ?? null,
+      monthlyVolume: monthly_volume,
+      currentRate: current_rate,
+      avgTransaction: avg_transaction,
+      monthlyTransactions: monthly_transactions,
+      estimatedMonthlySavings: estimated_monthly_savings,
+      estimatedAnnualSavings: estimated_annual_savings,
+      charityImpact: typeof charity_impact === 'number' ? charity_impact : null,
+      notes: notes?.trim() ?? null,
+    }).catch(() => {});
 
     return NextResponse.json({ success: true, id: newId }, { status: 201 });
   } catch {

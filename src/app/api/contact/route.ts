@@ -9,13 +9,15 @@ interface ContactBody {
   name: string;
   email: string;
   message: string;
+  businessName?: string;
+  phone?: string;
   page_source?: string;
 }
 
 export async function POST(request: NextRequest) {
   try {
     const body: ContactBody = await request.json();
-    const { name, email, message, page_source } = body;
+    const { name, email, message, businessName, phone, page_source } = body;
 
     const ip_address = getClientIp(request);
 
@@ -30,19 +32,47 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Input exceeds maximum length' }, { status: 400 });
     }
 
+    if (businessName && businessName.length > 200) {
+      return NextResponse.json({ error: 'Business name exceeds maximum length' }, { status: 400 });
+    }
+
+    if (phone && phone.length > 30) {
+      return NextResponse.json({ error: 'Phone number exceeds maximum length' }, { status: 400 });
+    }
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
     }
 
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+    const trimmedMessage = message.trim();
+    const trimmedBusiness = businessName?.trim() || null;
+    const trimmedPhone = phone?.trim() || null;
+
     const result = await db.execute({
-      sql: 'INSERT INTO contacts (name, email, message, ip_address, page_source) VALUES (?, ?, ?, ?, ?)',
-      args: [name.trim(), email.trim().toLowerCase(), message.trim(), ip_address, page_source ?? null],
+      sql: 'INSERT INTO contacts (name, email, message, business_name, phone, ip_address, page_source) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      args: [
+        trimmedName,
+        trimmedEmail,
+        trimmedMessage,
+        trimmedBusiness,
+        trimmedPhone,
+        ip_address,
+        page_source ?? null,
+      ],
     });
 
     const newId = Number(result.lastInsertRowid);
-    createNotification('new_contact', 'New Contact', `New message from ${name}`, 'contact', newId);
-    notifyNewContact(name, email, message);
+    createNotification('new_contact', 'New Contact', `New message from ${trimmedName}`, 'contact', newId);
+    notifyNewContact({
+      name: trimmedName,
+      email: trimmedEmail,
+      message: trimmedMessage,
+      businessName: trimmedBusiness,
+      phone: trimmedPhone,
+    });
 
     return NextResponse.json({ success: true, id: newId }, { status: 201 });
   } catch {

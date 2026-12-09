@@ -72,7 +72,14 @@ export async function POST(request: NextRequest) {
       'volunteer',
       newId
     );
-    notifyNewVolunteer(name, email);
+    notifyNewVolunteer({
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+      phone: phone?.trim() ?? null,
+      availability: availability?.trim() ?? null,
+      experience: experience?.trim() ?? null,
+      notes: notes?.trim() ?? null,
+    });
 
     return NextResponse.json({ success: true, id: newId }, { status: 201 });
   } catch {
