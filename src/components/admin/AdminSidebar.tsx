@@ -18,6 +18,7 @@ import {
   HiOutlineCog6Tooth,
   HiOutlineArrowRightOnRectangle,
   HiOutlineCalculator,
+  HiOutlineGift,
 } from "react-icons/hi2";
 import { useAdminAuth } from "./AdminAuthProvider";
 
@@ -47,6 +48,11 @@ const navItems: NavItem[] = [
     label: "Merchants",
     href: "/admin/merchants",
     icon: <HiOutlineBuildingStorefront className="w-5 h-5" />,
+  },
+  {
+    label: "Donations",
+    href: "/admin/donations",
+    icon: <HiOutlineGift className="w-5 h-5" />,
   },
   {
     label: "Fee Analysis",

@@ -234,6 +234,22 @@ async function migrate() {
     // Column already exists
   }
 
+  await client.execute(`
+    CREATE TABLE IF NOT EXISTS merchant_donations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      merchant_id INTEGER NOT NULL,
+      donation_amount REAL NOT NULL,
+      processing_volume REAL DEFAULT 0,
+      charity_name TEXT NOT NULL DEFAULT 'General Fund',
+      month INTEGER NOT NULL CHECK(month BETWEEN 1 AND 12),
+      year INTEGER NOT NULL CHECK(year BETWEEN 2020 AND 2100),
+      notes TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE(merchant_id, month, year, charity_name),
+      FOREIGN KEY (merchant_id) REFERENCES merchants(id) ON DELETE CASCADE
+    )
+  `);
+
   console.log('✓ All tables created (or already exist)');
 
   // ─── Create default admin user if none exists ─────────────────────────────
