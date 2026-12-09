@@ -8,13 +8,8 @@ import {
   HiOutlineUsers,
   HiOutlineFunnel,
   HiOutlineBuildingStorefront,
-  HiOutlineDocumentText,
-  HiOutlineCalendarDays,
-  HiOutlineChartBar,
-  HiOutlineFolder,
   HiOutlineEnvelope,
   HiOutlineHandRaised,
-  HiOutlineServerStack,
   HiOutlineCog6Tooth,
   HiOutlineArrowRightOnRectangle,
   HiOutlineCalculator,
@@ -55,29 +50,9 @@ const navItems: NavItem[] = [
     icon: <HiOutlineGift className="w-5 h-5" />,
   },
   {
-    label: "Fee Analysis",
-    href: "/admin/fee-analysis",
-    icon: <HiOutlineDocumentText className="w-5 h-5" />,
-  },
-  {
     label: "Calculator Leads",
     href: "/admin/calculator-leads",
     icon: <HiOutlineCalculator className="w-5 h-5" />,
-  },
-  {
-    label: "Appointments",
-    href: "/admin/appointments",
-    icon: <HiOutlineCalendarDays className="w-5 h-5" />,
-  },
-  {
-    label: "Analytics",
-    href: "/admin/analytics",
-    icon: <HiOutlineChartBar className="w-5 h-5" />,
-  },
-  {
-    label: "Documents",
-    href: "/admin/documents",
-    icon: <HiOutlineFolder className="w-5 h-5" />,
   },
   {
     label: "Contacts",
@@ -88,11 +63,6 @@ const navItems: NavItem[] = [
     label: "Volunteers",
     href: "/admin/volunteers",
     icon: <HiOutlineHandRaised className="w-5 h-5" />,
-  },
-  {
-    label: "Logs",
-    href: "/admin/logs",
-    icon: <HiOutlineServerStack className="w-5 h-5" />,
   },
 ];
 

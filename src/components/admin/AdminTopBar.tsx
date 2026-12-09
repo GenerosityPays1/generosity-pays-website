@@ -10,13 +10,12 @@ const pageTitleMap: Record<string, string> = {
   "/admin/leads": "Leads",
   "/admin/pipeline": "Pipeline",
   "/admin/merchants": "Merchants",
-  "/admin/fee-analysis": "Fee Analysis",
-  "/admin/appointments": "Appointments",
-  "/admin/analytics": "Analytics",
-  "/admin/documents": "Documents",
+  "/admin/donations": "Donations",
+  "/admin/calculator-leads": "Calculator Leads",
   "/admin/contacts": "Contacts",
   "/admin/volunteers": "Volunteers",
   "/admin/settings": "Settings",
+  "/admin/logs": "System Logs",
 };
 
 interface AdminTopBarProps {

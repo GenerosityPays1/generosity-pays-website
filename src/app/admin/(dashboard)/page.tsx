@@ -8,11 +8,12 @@ import {
   HiSparkles,
   HiBuildingStorefront,
   HiArrowTrendingUp,
-  HiCalendarDays,
   HiUserGroup,
   HiArrowRight,
   HiClock,
   HiBolt,
+  HiOutlineDocumentText,
+  HiOutlineChatBubbleLeftRight,
 } from "react-icons/hi2";
 import { useAdminAuth } from "@/components/admin/AdminAuthProvider";
 import StatsCard from "@/components/admin/StatsCard";
@@ -43,12 +44,14 @@ interface DashboardStats {
   newLeadsThisWeek: number;
   totalMerchants: number;
   activeMerchants: number;
-  upcomingAppointments: number;
   leadsPerWeek: { week: string; count: number }[];
   leadsByStatus: { status: string; count: number }[];
   pipelineByStage: { stage: string; count: number }[];
   recentLeads: RecentLead[];
   recentActivity: ActivityEntry[];
+  leadsPerMonth: { month: string; count: number }[];
+  merchantsPerMonth: { month: string; count: number }[];
+  leadSourceBreakdown: { fee_analysis: number; consultation: number; total: number };
 }
 
 function formatDate(dateStr: string): string {
@@ -226,7 +229,7 @@ export default function DashboardPage() {
       {/* Stats Cards Row */}
       <motion.div
         variants={itemVariants}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4"
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"
       >
         <StatsCard
           title="Total Leads"
@@ -247,11 +250,6 @@ export default function DashboardPage() {
           title="Conversion Rate"
           value={conversionRate}
           icon={<HiArrowTrendingUp className="w-6 h-6" />}
-        />
-        <StatsCard
-          title="Upcoming Appts"
-          value={stats.upcomingAppointments}
-          icon={<HiCalendarDays className="w-6 h-6" />}
         />
         <StatsCard
           title="Total Merchants"
@@ -336,8 +334,6 @@ export default function DashboardPage() {
                 <div className="mt-0.5 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
                   {activity.entity_type === "lead" ? (
                     <HiUsers className="w-4 h-4 text-primary" />
-                  ) : activity.entity_type === "appointment" ? (
-                    <HiCalendarDays className="w-4 h-4 text-primary" />
                   ) : (
                     <HiBolt className="w-4 h-4 text-primary" />
                   )}
@@ -355,6 +351,61 @@ export default function DashboardPage() {
               </div>
             ))
           )}
+        </div>
+      </motion.div>
+
+      {/* Deeper analytics */}
+      <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <h3 className="text-sm font-semibold text-gray-900 mb-4">Leads Per Month</h3>
+          <BarChart
+            data={stats.leadsPerMonth.map((item) => ({ label: item.month, value: item.count }))}
+            height={200}
+            barColor="#2563eb"
+          />
+        </div>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <h3 className="text-sm font-semibold text-gray-900 mb-4">Merchants Per Month</h3>
+          <BarChart
+            data={stats.merchantsPerMonth.map((item) => ({ label: item.month, value: item.count }))}
+            height={200}
+            barColor="#10b981"
+          />
+        </div>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <h3 className="text-sm font-semibold text-gray-900 mb-4">Lead Source</h3>
+          <div className="grid grid-cols-2 gap-3 h-[200px] items-center">
+            <div className="bg-blue-50 rounded-xl p-4 text-center">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                <HiOutlineDocumentText className="w-5 h-5 text-blue-600" />
+              </div>
+              <p className="text-2xl font-bold text-blue-700">
+                {stats.leadSourceBreakdown.fee_analysis}
+              </p>
+              <p className="text-xs text-blue-600 font-medium mt-1">Fee Analysis</p>
+              <div className="mt-1 text-xs text-blue-500 font-semibold">
+                {stats.leadSourceBreakdown.total > 0
+                  ? Math.round((stats.leadSourceBreakdown.fee_analysis / stats.leadSourceBreakdown.total) * 100)
+                  : 0}
+                %
+              </div>
+            </div>
+            <div className="bg-emerald-50 rounded-xl p-4 text-center">
+              <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                <HiOutlineChatBubbleLeftRight className="w-5 h-5 text-emerald-600" />
+              </div>
+              <p className="text-2xl font-bold text-emerald-700">
+                {stats.leadSourceBreakdown.consultation}
+              </p>
+              <p className="text-xs text-emerald-600 font-medium mt-1">Consultation</p>
+              <div className="mt-1 text-xs text-emerald-500 font-semibold">
+                {stats.leadSourceBreakdown.total > 0
+                  ? Math.round((stats.leadSourceBreakdown.consultation / stats.leadSourceBreakdown.total) * 100)
+                  : 0}
+                %
+              </div>
+            </div>
+          </div>
         </div>
       </motion.div>
     </motion.div>

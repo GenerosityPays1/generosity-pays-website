@@ -27,7 +27,8 @@ const entityRoutes: Record<string, string> = {
   lead: "/admin/leads",
   merchant: "/admin/merchants",
   contact: "/admin/contacts",
-  appointment: "/admin/appointments",
+  donation: "/admin/donations",
+  volunteer: "/admin/volunteers",
 };
 
 function timeAgo(dateString: string): string {
