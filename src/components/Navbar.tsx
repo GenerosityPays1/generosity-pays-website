@@ -32,9 +32,53 @@ export default function Navbar() {
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10 h-20 flex items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-paper text-[15px] font-semibold tracking-tight hover:text-amber-bright transition-colors"
+          className="inline-flex items-center gap-2.5 text-paper text-[15px] font-semibold tracking-tight hover:text-amber-bright transition-colors group"
+          aria-label="Generosity Pays — home"
         >
-          Generosity<span className="text-amber">.</span>Pays
+          <svg
+            viewBox="0 0 200 200"
+            fill="none"
+            aria-hidden
+            className="w-8 h-8 shrink-0 text-paper group-hover:text-amber-bright transition-colors"
+          >
+            {/* Rays */}
+            <line x1="100" y1="38" x2="100" y2="6" stroke="#E8A95A" strokeWidth="3.5" strokeLinecap="round" />
+            <line x1="88" y1="41" x2="80" y2="11" stroke="#E8A95A" strokeWidth="3" strokeLinecap="round" />
+            <line x1="112" y1="41" x2="120" y2="11" stroke="#E8A95A" strokeWidth="3" strokeLinecap="round" />
+            <line x1="76" y1="48" x2="62" y2="20" stroke="#E8A95A" strokeWidth="2.5" strokeLinecap="round" />
+            <line x1="124" y1="48" x2="138" y2="20" stroke="#E8A95A" strokeWidth="2.5" strokeLinecap="round" />
+            <line x1="66" y1="56" x2="48" y2="34" stroke="#E8A95A" strokeWidth="2" strokeLinecap="round" />
+            <line x1="134" y1="56" x2="152" y2="34" stroke="#E8A95A" strokeWidth="2" strokeLinecap="round" />
+            {/* Heart */}
+            <path
+              d="M100 122 C96 116 52 88 52 62 C52 40 68 30 86 40 C94 45 100 58 100 58 C100 58 106 45 114 40 C132 30 148 40 148 62 C148 88 104 116 100 122Z"
+              fill="#E8A95A"
+              stroke="currentColor"
+              strokeWidth="5.5"
+              strokeLinejoin="round"
+            />
+            {/* Hand - upper stroke */}
+            <path
+              d="M36 130 C62 137 90 140 115 136 C140 132 162 118 180 106"
+              stroke="currentColor"
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            />
+            {/* Hand - lower stroke */}
+            <path
+              d="M14 156 C45 150 72 164 105 164 C138 164 168 140 186 112"
+              stroke="currentColor"
+              strokeWidth="5.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            />
+          </svg>
+          <span>
+            Generosity<span className="text-amber">.</span>Pays
+          </span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-10">
